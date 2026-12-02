@@ -1,112 +1,115 @@
 {
   "$schema": "./schemas/skills.lock.schema.json",
   "anthropics/skills#skill-creator": {
-    "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba"
+    "commit": "6e83444ffacecd38b93d1be8381967de84a427f6"
   },
   "mattpocock/skills#ask-matt": {
-    "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
   "mattpocock/skills#chief-of-staff": {
-    "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
   "mattpocock/skills#code-review": {
-    "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
   "mattpocock/skills#codebase-design": {
-    "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
   "mattpocock/skills#diagnosing-bugs": {
-    "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
   "mattpocock/skills#domain-modeling": {
-    "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
   "mattpocock/skills#grill-me": {
-    "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
   "mattpocock/skills#grill-with-docs": {
-    "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
   "mattpocock/skills#grilling": {
-    "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
   "mattpocock/skills#handoff": {
-    "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
   "mattpocock/skills#implement": {
-    "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
   "mattpocock/skills#implement-spec": {
-    "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
   "mattpocock/skills#improve-codebase-architecture": {
-    "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
   "mattpocock/skills#loop-me": {
-    "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+  },
+  "mattpocock/skills#perfect-docs": {
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
   "mattpocock/skills#pr": {
-    "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
   "mattpocock/skills#prototype": {
-    "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
   "mattpocock/skills#research": {
-    "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
   "mattpocock/skills#retro": {
-    "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
   "mattpocock/skills#setup-matt-pocock-skills": {
-    "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
   "mattpocock/skills#software-factory": {
-    "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
   "mattpocock/skills#tdd": {
-    "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
   "mattpocock/skills#teach": {
-    "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
   "mattpocock/skills#to-questionnaire": {
-    "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
   "mattpocock/skills#to-spec": {
-    "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
   "mattpocock/skills#to-tickets": {
-    "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
   "mattpocock/skills#triage": {
-    "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
   "mattpocock/skills#wait-what": {
-    "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
   "mattpocock/skills#wayfinder": {
-    "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
   "mattpocock/skills#wizard": {
-    "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
   "mattpocock/skills#writing-beats": {
-    "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
   "mattpocock/skills#writing-for-agents": {
-    "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
   "mattpocock/skills#writing-fragments": {
-    "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
   "mattpocock/skills#writing-shape": {
-    "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
   "obsidianmd/obsidian-skills#defuddle": {
-    "commit": "b110b2f8e9eb1f287892f937050dfd40af862cbb"
+    "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d"
   },
   "vercel-labs/agent-desktop#agent-desktop": {
-    "commit": "ce2ddf07226346818de2a1c6bae9869cfad142df"
+    "commit": "43d839c169979447d3f2773193fc99e41ee7fcde"
   },
   "vercel-labs/agent-skills#web-design-guidelines": {
     "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb"
@@ -118,7 +121,7 @@
     "commit": "b51de60867e806da1839b33dd29c29424f12521b"
   },
   "vercel-labs/skills#find-skills": {
-    "commit": "57217cf86ba38148a57af9e90d14a4c049558330"
+    "commit": "5f4d0b7fda592cab019d2e65f4482e69e8e1dd91"
   },
   "vercel-labs/webreel#webreel": {
     "commit": "1504682685514107e48a1696490666eb9ed7da14"
