@@ -12,8 +12,8 @@ Work with GitHub issues, pull requests, CI runs, and reviews using **minimum suf
 
 1. **Determine the target host first** (for example `github.com` vs. `acme.ghe.com`): derive it from an explicit URL, `HOST/OWNER/REPO`, or `git remote -v` in the checked-out repository. Never assume `github.com`.
 2. **Verify auth and identity for that host:** run `gh auth status --hostname HOST` (or check the matching host block in `gh auth status`). When `gh` is authenticated to multiple hosts, never reuse or suggest your `github.com` username on a GHE host (or vice versa)—use the account reported for `HOST`.
-3. **Resolve the repository on that host:** use `HOST/OWNER/REPO` or `GH_HOST=HOST gh repo view --json nameWithOwner,url,defaultBranchRef`. Do not silently use the current repo when a different host or repo is named.
-4. **Pin the host on every `gh` invocation:** pass `-R HOST/OWNER/REPO` (or set `GH_HOST=HOST` / `--hostname HOST` for commands like `gh api` that take `--hostname`) so `gh` never falls back to `github.com`.
+3. **Resolve the repository on that host:** run `gh repo view [HOST/]OWNER/REPO --json nameWithOwner,url,defaultBranchRef` (or `GH_HOST=HOST gh repo view OWNER/REPO ...`). `gh repo view` takes `[HOST/]OWNER/REPO` as a positional argument, unlike `gh issue`, `gh pr`, and `gh release` which take `-R`. Do not silently use the current repo when a different host or repo is named.
+4. **Pin the host on every `gh` invocation:** set `GH_HOST=HOST` in the shell environment (`$env:GH_HOST = "HOST"` in PowerShell) when operating against a non-default host—this is the only mechanism every `gh` subcommand supports (`--hostname` only works on `gh api` and `gh auth`, and `-R` is rejected by commands such as `gh repo view`). Pass `-R HOST/OWNER/REPO` as well where supported so `gh` never falls back to `github.com`.
 5. **Resolve issue/PR numbers within the repository** and preserve canonical URLs (including the host) in the output.
 6. **Search before fetching everything.** Start with the supplied object and expand only along concrete leads. Do not dump entire histories into context.
 

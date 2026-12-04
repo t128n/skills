@@ -4,9 +4,10 @@ Collect the **minimum sufficient, verifiable context** for a downstream engineer
 
 ## Read operations
 
-Always scope commands to the resolved host and repository using `-R HOST/OWNER/REPO` (or `GH_HOST=HOST` + `GH_REPO=OWNER/REPO`) to avoid ambiguity or falling back to `github.com`:
+Always scope commands to the resolved host and repository: set `GH_HOST=HOST` (`$env:GH_HOST = "HOST"` in PowerShell) for non-default hosts, and pass `-R HOST/OWNER/REPO` (or `GH_REPO=OWNER/REPO`) where supported—note `gh repo view [HOST/]OWNER/REPO` takes the repository positionally rather than via `-R`:
 
 ```bash
+gh repo view HOST/OWNER/REPO --json nameWithOwner,url,defaultBranchRef
 gh issue view 123 -R HOST/OWNER/REPO --json number,title,body,state,labels,assignees,author,url,comments
 
 gh pr view 456 -R HOST/OWNER/REPO --json number,title,body,state,isDraft,baseRefName,headRefName,headRefOid,author,url,files,commits,reviews,reviewDecision,statusCheckRollup
@@ -18,7 +19,9 @@ gh issue list -R HOST/OWNER/REPO --search 'relevant terms' --limit 20
 gh pr list -R HOST/OWNER/REPO --search 'relevant terms' --limit 20
 ```
 
-For large PRs, inspect filenames first, then targeted patches or source files; diff output can be truncated. Use `gh api --hostname HOST` (or `GH_HOST=HOST gh api ...`) for information unavailable in `gh ... --json`, including review threads, check annotations, timelines, or workflow runs. Prefer structured `--jq`/`jq` filtering over forwarding raw API payloads.
+Constrain and filter output inside `gh` using `--limit <N>` and `--json <fields> --jq '<expression>'` instead of piping to external shell utilities (such as `head`). On Windows PowerShell, downstream pipe truncation closes the stream early and raises `ResourceUnavailable: Program 'gh.exe' failed to run: The pipe is being closed`.
+
+For large PRs, inspect filenames first, then targeted patches or source files; diff output can be truncated. Use `gh api --hostname HOST` (or `GH_HOST=HOST gh api ...`) for information unavailable in `gh ... --json`, including review threads, check annotations, timelines, or workflow runs.
 
 For local history:
 
