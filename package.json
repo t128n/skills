@@ -12,6 +12,7 @@
     "skills:verify": "bun lib/index.ts verify",
     "typecheck": "tsc --noEmit",
     "test": "bun test",
+    "docs:check": "bun lib/docs-check.ts",
     "evals": "bun lib/evals/cli.ts"
   },
   "engines": {
