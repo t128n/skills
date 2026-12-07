@@ -1,0 +1,183 @@
+import { readFileSync } from "node:fs";
+import { render } from "pele";
+import { PUBLIC_URL, WELL_KNOWN } from "#lib/constants.ts";
+
+/** A question the reader answers to narrow down a group of skills. */
+export interface GuideGroup {
+  id: string;
+  title: string;
+  question: string;
+}
+
+export const GROUPS: GuideGroup[] = [
+  { id: "decide", title: "Plan & decide", question: "Planning or deciding?" },
+  { id: "build", title: "Build & debug", question: "Building or debugging code?" },
+  { id: "review", title: "Review & ship", question: "Reviewing or shipping?" },
+  { id: "write", title: "Write & communicate", question: "Writing prose or a document?" },
+  { id: "research", title: "Research & learn", question: "Researching or learning?" },
+  { id: "setup", title: "Set up & maintain", question: "Setting something up?" },
+  { id: "tools", title: "Tools & desktop", question: "Using a tool or the desktop?" },
+];
+
+export interface GuideEntry {
+  group: string;
+  useWhen: string;
+}
+
+/**
+ * Curated "use when" guidance for every skill in the pack.
+ * A skill without an entry fails the build, so the guide never goes stale silently.
+ */
+export const GUIDE: Record<string, GuideEntry> = {
+  "ask-matt": { group: "decide", useWhen: "You don't know which skill or flow fits the situation." },
+  grilling: { group: "decide", useWhen: "You want a plan, decision or idea stress-tested." },
+  "grill-me": { group: "decide", useWhen: "You have a rough plan and want it sharpened by interview." },
+  "grill-with-docs": { group: "decide", useWhen: "The interview should also produce ADRs and a glossary." },
+  "loop-me": { group: "decide", useWhen: "You want to spec out a workflow you intend to build." },
+  wayfinder: { group: "decide", useWhen: "The work is bigger than one session and needs a shared map." },
+  "to-questionnaire": { group: "decide", useWhen: "You can't answer a decision yourself and need someone else to." },
+  "wait-what": { group: "decide", useWhen: "The last answer missed and you want it re-pitched." },
+  "to-spec": { group: "decide", useWhen: "You finished discussing and want a spec in the tracker." },
+  "to-issue": { group: "decide", useWhen: "You have a discussion, note or defect to turn into an issue." },
+  "to-tickets": { group: "decide", useWhen: "A plan or spec needs to become ordered, tracer-bullet tickets." },
+  triage: { group: "decide", useWhen: "Incoming issues or external PRs need sorting and a brief." },
+  "software-factory": { group: "decide", useWhen: "You are designing the tasks and services of a software factory." },
+
+  implement: { group: "build", useWhen: "You have a spec or tickets and want the work built." },
+  "implement-spec": { group: "build", useWhen: "The output of to-spec or to-tickets should become code." },
+  tdd: { group: "build", useWhen: "You want a feature or bugfix built test-first." },
+  prototype: { group: "build", useWhen: "You need a throwaway to answer a design question." },
+  simplify: { group: "build", useWhen: "Code works but carries needless concepts, state or indirection." },
+  "api-design": { group: "build", useWhen: "You are designing or auditing an API or module boundary." },
+  "first-principles": { group: "build", useWhen: "A limit looks fixed but may only be a workaround." },
+  "codebase-design": { group: "build", useWhen: "You are shaping a module interface or looking for seams." },
+  "improve-codebase-architecture": { group: "build", useWhen: "You want deepening opportunities across a codebase." },
+  "domain-modeling": { group: "build", useWhen: "You are naming concepts, writing a glossary or recording an ADR." },
+  "diagnosing-bugs": { group: "build", useWhen: "Something is broken, failing or slow." },
+  "engineering-principles": { group: "build", useWhen: "Nontrivial code involves state, I/O, concurrency or retries." },
+
+  "code-review": { group: "review", useWhen: "You want a branch, PR or WIP diff reviewed against standards and spec." },
+  rmslop: { group: "review", useWhen: "You want AI-written changes cleaned up without behavior changes." },
+  "review-prompts": { group: "review", useWhen: "Instruction files or prompts feel stale, bloated or contradictory." },
+  "web-design-guidelines": { group: "review", useWhen: "You are reviewing UI, accessibility or UX." },
+  retro: { group: "review", useWhen: "You want to reflect on how a coding session went." },
+  github: { group: "review", useWhen: "A task touches issues, PRs, checks or review threads." },
+  pr: { group: "review", useWhen: "You are writing a PR body." },
+
+  "write-briefing": { group: "write", useWhen: "Notes must become a briefing for a specific audience." },
+  "write-daily": { group: "write", useWhen: "You need your daily standup as a 3P update." },
+  "write-documentation": { group: "write", useWhen: "Official technical docs need writing or revision." },
+  "write-ics": { group: "write", useWhen: "You need a calendar file for events or reminders." },
+  "write-meeting-notes": { group: "write", useWhen: "Rough notes or a transcript must become accurate minutes." },
+  "write-message": { group: "write", useWhen: "You explicitly want a message drafted in your name." },
+  "write-rfc": { group: "write", useWhen: "A consequential change needs an RFC before deciding." },
+  "writing-guidelines": { group: "write", useWhen: "Docs or prose need a style and voice review." },
+  "german-writing-guidelines": { group: "write", useWhen: "The document is German." },
+  "writing-beats": { group: "write", useWhen: "Raw material should become a journey of beats." },
+  "writing-fragments": { group: "write", useWhen: "You are still mining fragments, no structure yet." },
+  "writing-shape": { group: "write", useWhen: "Raw material is ready to become an article." },
+  "writing-for-agents": { group: "write", useWhen: "You are writing skills or editing AGENTS.md." },
+  "perfect-docs": { group: "write", useWhen: "You are structuring, auditing or checking a docs site." },
+
+  research: { group: "research", useWhen: "A question needs primary-source research saved to the repo." },
+  teach: { group: "research", useWhen: "You want to learn a skill or concept in this workspace." },
+  opensrc: { group: "research", useWhen: "You need a dependency's actual source, not just its types." },
+  defuddle: { group: "research", useWhen: "An HTML page should become clean Markdown." },
+  "find-skills": { group: "research", useWhen: "You want to discover or install a skill for a capability." },
+
+  "setup-daily": { group: "setup", useWhen: "The daily standup config is missing or should change." },
+  "setup-dream": { group: "setup", useWhen: "You want dream enabled once per repo." },
+  "setup-writing-style": { group: "setup", useWhen: "The personal writing style file is missing or outdated." },
+  "setup-matt-pocock-skills": { group: "setup", useWhen: "A repo is not yet configured for the engineering skills." },
+  dream: { group: "setup", useWhen: "Session transcripts should be consolidated into the wiki." },
+  "skill-creator": { group: "setup", useWhen: "You are creating, editing, evaluating or optimizing a skill." },
+  wizard: { group: "setup", useWhen: "A human must perform setup steps the agent cannot." },
+
+  "agent-desktop": { group: "tools", useWhen: "You must operate a desktop app through accessibility." },
+  webreel: { group: "tools", useWhen: "You want a scripted browser demo video." },
+  handoff: { group: "tools", useWhen: "Another agent should continue from a compacted handoff." },
+  "chief-of-staff": { group: "tools", useWhen: "Work should be delegated to fresh subagents with a memory wiki." },
+};
+
+export function guideFor(name: string): GuideEntry {
+  // Fallback keeps builds of fixture projects working; `skills:verify` fails the
+  // real pack when any skill still lacks an entry.
+  return GUIDE[name] ?? { group: "other", useWhen: "No guide entry yet." };
+}
+
+/** Names in the pack that still need a curated GUIDE entry. Checked by `skills:verify`. */
+export function missingGuideEntries(names: string[]): string[] {
+  return names.filter((name) => !GUIDE[name]).sort();
+}
+
+function skillsInGroup(group: string): string[] {
+  return Object.keys(GUIDE)
+    .filter((name) => GUIDE[name].group === group)
+    .sort();
+}
+
+/** One big flowchart: each group asks its question, "no" moves on to the next group. */
+export function flowchartSource(): string {
+  const groups = GROUPS.filter((group) => skillsInGroup(group.id).length > 0);
+  const lines = ["flowchart TD", `  start(["What are you doing?"])`];
+  groups.forEach((group, index) => {
+    lines.push(index === 0 ? `  start --> g_${group.id}{"${group.question}"}` : `  g_${groups[index - 1].id} -->|no| g_${group.id}{"${group.question}"}`);
+    for (const skill of skillsInGroup(group.id)) {
+      lines.push(`  g_${group.id} -->|yes| s_${skill.replaceAll("-", "_")}["${skill}"]`);
+    }
+    if (index === groups.length - 1) lines.push(`  g_${group.id} -->|no| done(["Browse the table below"])`);
+  });
+  return lines.join("\n");
+}
+
+/** Render the flowchart to inline SVG at build time, so the page needs no JavaScript. */
+export function renderFlowchartSvg(): string {
+  const { svg } = render(flowchartSource(), { responsive: false });
+  return svg;
+}
+
+function escapeHtml(text: string): string {
+  return text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+}
+
+function renderSections(): string {
+  return GROUPS.filter((group) => skillsInGroup(group.id).length > 0)
+    .map((group) => {
+      const rows = skillsInGroup(group.id)
+        .map(
+          (name) =>
+            `<tr id="skill-${name}"><th scope="row"><code>${escapeHtml(name)}</code></th><td>${escapeHtml(guideFor(name).useWhen)}</td></tr>`,
+        )
+        .join("\n                        ");
+      return `<section id="group-${group.id}">
+                    <h2>${escapeHtml(group.title)}</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Skill</th>
+                                <th scope="col">Use when</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        ${rows}
+                        </tbody>
+                    </table>
+                </section>`;
+    })
+    .join("\n                ");
+}
+
+function readAsset(name: string): string {
+  return readFileSync(new URL(name, import.meta.url), "utf8");
+}
+
+/** The guide page: the one big flowchart, then every skill grouped with its "use when". */
+export function renderGuidePage(): string {
+  return readAsset("./guide.html")
+    .replaceAll("{{PUBLIC_URL}}", PUBLIC_URL)
+    .replace("{{HEADER}}", readAsset("./header.html"))
+    .replaceAll("{{INDEX_URL}}", `${WELL_KNOWN}/index.json`)
+    .replace("{{FLOWCHART}}", renderFlowchartSvg())
+    .replace("{{SECTIONS}}", renderSections())
+    .replace("{{YEAR}}", String(new Date().getFullYear()));
+}

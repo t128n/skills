@@ -73,8 +73,13 @@ export async function verifyDist(dist: string): Promise<string[]> {
 
   if (!existsSync(join(dist, ".nojekyll"))) problems.push(".nojekyll is missing at the site root");
   if (!existsSync(join(siteDir, "index.html"))) problems.push("index.html is missing");
+  if (!existsSync(join(siteDir, "guide.html"))) problems.push("guide.html is missing");
   if (!existsSync(join(siteDir, "open.css"))) problems.push("open.css is missing");
   if (!existsSync(join(siteDir, "site.css"))) problems.push("site.css is missing");
+  for (const page of ["index.html", "guide.html"]) {
+    const file = join(siteDir, page);
+    if (existsSync(file) && readFileSync(file, "utf8").includes("{{")) problems.push(`${page} has an unrendered template placeholder`);
+  }
 
   const indexPath = join(outDir, "index.json");
   if (!existsSync(indexPath)) return [...problems, `${indexPath} is missing`];
