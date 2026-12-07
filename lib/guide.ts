@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { render } from "pele";
 import { PUBLIC_URL, WELL_KNOWN } from "#lib/constants.ts";
 
 /** A question the reader answers to narrow down a group of skills. */
@@ -116,28 +115,33 @@ function skillsInGroup(group: string): string[] {
     .sort();
 }
 
-/** One big flowchart: each group asks its question, "no" moves on to the next group. */
-export function flowchartSource(): string {
-  const groups = GROUPS.filter((group) => skillsInGroup(group.id).length > 0);
-  const lines = ["flowchart TD", `  start(["What are you doing?"])`];
-  groups.forEach((group, index) => {
-    lines.push(index === 0 ? `  start --> g_${group.id}{"${group.question}"}` : `  g_${groups[index - 1].id} -->|no| g_${group.id}{"${group.question}"}`);
-    for (const skill of skillsInGroup(group.id)) {
-      lines.push(`  g_${group.id} -->|yes| s_${skill.replaceAll("-", "_")}["${skill}"]`);
-    }
-    if (index === groups.length - 1) lines.push(`  g_${group.id} -->|no| done(["Browse the table below"])`);
-  });
-  return lines.join("\n");
-}
-
-/** Render the flowchart to inline SVG at build time, so the page needs no JavaScript. */
-export function renderFlowchartSvg(): string {
-  const { svg } = render(flowchartSource(), { responsive: false });
-  return svg;
-}
-
 function escapeHtml(text: string): string {
   return text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+}
+
+/**
+ * The flowchart as plain HTML: the questions run top to bottom, each "yes" branches
+ * to its skills and "no" moves on. It wraps to the page width and needs no JavaScript.
+ */
+export function renderFlow(): string {
+  const steps = GROUPS.filter((group) => skillsInGroup(group.id).length > 0)
+    .map((group) => {
+      const skills = skillsInGroup(group.id)
+        .map((name) => `<li><a href="#skill-${name}"><code>${escapeHtml(name)}</code></a></li>`)
+        .join("");
+      return `<li>
+                    <a class="flow-question" href="#group-${group.id}">${escapeHtml(group.question)}</a>
+                    <span class="flow-yes">yes</span>
+                    <ul class="flow-skills">${skills}</ul>
+                    <span class="flow-no">no</span>
+                </li>`;
+    })
+    .join("\n                ");
+  return `<p class="flow-end">What are you doing?</p>
+            <ol class="flow">
+                ${steps}
+            </ol>
+            <p class="flow-end">Browse the tables below</p>`;
 }
 
 function renderSections(): string {
@@ -171,13 +175,13 @@ function readAsset(name: string): string {
   return readFileSync(new URL(name, import.meta.url), "utf8");
 }
 
-/** The guide page: the one big flowchart, then every skill grouped with its "use when". */
+/** The guide page: the flowchart, then every skill grouped with its "use when". */
 export function renderGuidePage(): string {
   return readAsset("./guide.html")
     .replaceAll("{{PUBLIC_URL}}", PUBLIC_URL)
     .replace("{{HEADER}}", readAsset("./header.html"))
     .replaceAll("{{INDEX_URL}}", `${WELL_KNOWN}/index.json`)
-    .replace("{{FLOWCHART}}", renderFlowchartSvg())
+    .replace("{{FLOW}}", renderFlow())
     .replace("{{SECTIONS}}", renderSections())
     .replace("{{YEAR}}", String(new Date().getFullYear()));
 }

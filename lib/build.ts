@@ -68,7 +68,7 @@ function renderLandingPage(registry: SkillRegistry): string {
     .all()
     .map(
       (skill) =>
-        `<tr><th scope="row"><code>${escapeHtml(skill.name)}</code></th><td>${escapeHtml(guideFor(skill.name).useWhen)}</td><td><small>${escapeHtml(skill.description)}</small></td></tr>`,
+        `<tr><th scope="row"><code>${escapeHtml(skill.name)}</code></th><td>${escapeHtml(guideFor(skill.name).useWhen)}<details><summary>description</summary><p><small>${escapeHtml(skill.description)}</small></p></details></td></tr>`,
     )
     .join("\n                        ");
   return template
