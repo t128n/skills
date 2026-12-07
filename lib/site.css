@@ -45,6 +45,25 @@
   inline-size: 26ch;
 }
 
+/* The landing table's second column is the guide's "use when" line. */
+:where(th, td):nth-child(2) {
+  inline-size: 38ch;
+}
+
+/* Guide page: the flowchart is a wide SVG, scroll it instead of the page. */
+.flowchart {
+  margin: 0;
+  padding: var(--open-cell-h);
+  border: var(--open-border-width) var(--open-border-style) var(--open-border-color);
+  max-block-size: 80vh;
+  overflow: auto;
+}
+
+.flowchart svg {
+  display: block;
+  margin-inline: auto;
+}
+
 /* Stack the two table columns on narrow screens instead of squeezing them. */
 @media (max-width: 48rem) {
   :where(table) {

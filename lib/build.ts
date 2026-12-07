@@ -13,6 +13,7 @@ import {
 import { PUBLIC_URL, SITE_PREFIX, WELL_KNOWN, type Paths } from "#lib/constants.ts";
 import type { Context } from "#lib/context.ts";
 import { publishDir, readVendored, recoverDist, stagingDirFor, withDistLock } from "#lib/filesystem.ts";
+import { guideFor, renderGuidePage } from "#lib/guide.ts";
 import { SkillRegistry } from "#lib/registry.ts";
 import { buildGithubSkill } from "#lib/sources/github.ts";
 import { buildLocalSkills } from "#lib/sources/local.ts";
@@ -67,10 +68,11 @@ function renderLandingPage(registry: SkillRegistry): string {
     .all()
     .map(
       (skill) =>
-        `<tr><th scope="row"><code>${escapeHtml(skill.name)}</code></th><td><small>${escapeHtml(skill.description)}</small></td></tr>`,
+        `<tr><th scope="row"><code>${escapeHtml(skill.name)}</code></th><td>${escapeHtml(guideFor(skill.name).useWhen)}</td><td><small>${escapeHtml(skill.description)}</small></td></tr>`,
     )
     .join("\n                        ");
   return template
+    .replace("{{HEADER}}", readAsset("./header.html"))
     .replaceAll("{{PUBLIC_URL}}", PUBLIC_URL)
     .replaceAll("{{INDEX_URL}}", `${WELL_KNOWN}/index.json`)
     .replaceAll("{{YEAR}}", String(new Date().getFullYear()))
@@ -83,6 +85,7 @@ export function writeSite(root: string, registry: SkillRegistry): void {
   mkdirSync(siteDir, { recursive: true });
   writeFileSync(join(root, ".nojekyll"), "");
   writeFileSync(join(siteDir, "index.html"), renderLandingPage(registry));
+  writeFileSync(join(siteDir, "guide.html"), renderGuidePage());
   writeFileSync(join(siteDir, "open.css"), readAsset("./open.css"));
   writeFileSync(join(siteDir, "site.css"), readAsset("./site.css"));
   registry.write(join(siteDir, WELL_KNOWN));
