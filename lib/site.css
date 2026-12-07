@@ -41,27 +41,78 @@
   overflow-wrap: anywhere;
 }
 
+/* Wide enough for the longest skill name; "use when" takes the rest. */
 :where(th, td):first-child {
-  inline-size: 26ch;
+  inline-size: 33ch;
 }
 
-/* The landing table's second column is the guide's "use when" line. */
-:where(th, td):nth-child(2) {
-  inline-size: 38ch;
-}
-
-/* Guide page: the flowchart is a wide SVG, scroll it instead of the page. */
-.flowchart {
+/* Guide page flowchart: question, "yes" branch to the skills, "no" down to the next question. */
+.flow {
   margin: 0;
-  padding: var(--open-cell-h);
-  border: var(--open-border-width) var(--open-border-style) var(--open-border-color);
-  max-block-size: 80vh;
-  overflow: auto;
+  padding: 0;
+  list-style: none;
 }
 
-.flowchart svg {
+.flow > li {
+  display: grid;
+  grid-template-columns: 22ch 5ch minmax(0, 1fr);
+  column-gap: var(--open-cell-w);
+  align-items: start;
+}
+
+.flow-question,
+.flow-end {
+  padding: calc(var(--open-cell-h) / 4) var(--open-cell-w);
+  border: var(--open-border-width) var(--open-border-style) var(--open-border-strong);
+  text-align: center;
+}
+
+.flow-end {
+  inline-size: 22ch;
+  margin: 0;
+}
+
+/* Connector from the start box to the first question. */
+.flow::before {
+  content: "↓";
   display: block;
-  margin-inline: auto;
+  inline-size: 22ch;
+  padding-block: calc(var(--open-cell-h) / 4);
+  color: var(--open-text-muted);
+  text-align: center;
+}
+
+.flow-yes,
+.flow-no {
+  color: var(--open-text-muted);
+}
+
+.flow-yes {
+  padding-block: calc(var(--open-cell-h) / 4);
+  white-space: nowrap;
+}
+
+.flow-yes::after {
+  content: " →";
+}
+
+.flow-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--open-cell-h) / 4) var(--open-cell-w);
+  margin: 0;
+  padding: calc(var(--open-cell-h) / 4) 0;
+  list-style: none;
+}
+
+.flow-no {
+  grid-column: 1;
+  padding-block: calc(var(--open-cell-h) / 4);
+  text-align: center;
+}
+
+.flow-no::after {
+  content: " ↓";
 }
 
 /* Stack the two table columns on narrow screens instead of squeezing them. */
@@ -93,5 +144,18 @@
 
   :where(tbody th) {
     padding-block-end: 0;
+  }
+
+  .flow > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flow-yes::after {
+    content: " ↓";
+  }
+
+  .flow::before,
+  .flow-end {
+    inline-size: auto;
   }
 }

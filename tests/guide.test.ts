@@ -1,11 +1,10 @@
 import { describe, expect, test } from "bun:test";
 import {
-  flowchartSource,
   GROUPS,
   GUIDE,
   guideFor,
   missingGuideEntries,
-  renderFlowchartSvg,
+  renderFlow,
   renderGuidePage,
 } from "#lib/guide.ts";
 import { NAME_RE } from "#lib/constants.ts";
@@ -23,17 +22,13 @@ describe("guide", () => {
     }
   });
 
-  test("the flowchart contains every skill and every group question", () => {
-    const source = flowchartSource();
-    expect(source.startsWith("flowchart TD")).toBe(true);
-    for (const group of GROUPS) expect(source).toContain(group.question);
-    for (const name of Object.keys(GUIDE)) expect(source).toContain(`["${name}"]`);
-  });
-
-  test("renders the flowchart to inline SVG", () => {
-    const svg = renderFlowchartSvg();
-    expect(svg.startsWith("<svg")).toBe(true);
-    expect(svg).toContain("pele-flowchart");
+  test("the flowchart links every skill and group question to its table entry", () => {
+    const flow = renderFlow();
+    for (const group of GROUPS) {
+      expect(flow).toContain(`href="#group-${group.id}"`);
+      expect(flow).toContain(group.question);
+    }
+    for (const name of Object.keys(GUIDE)) expect(flow).toContain(`href="#skill-${name}"`);
   });
 
   test("renders a guide page with every group and no template placeholders", () => {
