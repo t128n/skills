@@ -43,6 +43,9 @@
         "scaffold-exercises",
         "setup-ts-deep-modules"
       ]
+    },
+    {
+      "source": "remotion-dev/skills"
     }
   ]
 }
