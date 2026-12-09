@@ -46,6 +46,26 @@
     },
     {
       "source": "remotion-dev/skills"
+    },
+    {
+      "source": "ibelick/skills",
+      "skill": "device-frames"
+    },
+    {
+      "source": "ibelick/skills",
+      "skill": "extract-taste"
+    },
+    {
+      "source": "ibelick/skills",
+      "skill": "filming-software"
+    },
+    {
+      "source": "ibelick/skills",
+      "skill": "photographing-software"
+    },
+    {
+      "source": "ibelick/skills",
+      "skill": "session-reels"
     }
   ]
 }
