@@ -108,6 +108,48 @@
   "obsidianmd/obsidian-skills#defuddle": {
     "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d"
   },
+  "remotion-dev/skills#remotion-best-practices": {
+    "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd"
+  },
+  "remotion-dev/skills#remotion-captions": {
+    "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd"
+  },
+  "remotion-dev/skills#remotion-create": {
+    "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd"
+  },
+  "remotion-dev/skills#remotion-docs": {
+    "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd"
+  },
+  "remotion-dev/skills#remotion-elements": {
+    "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd"
+  },
+  "remotion-dev/skills#remotion-interactivity": {
+    "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd"
+  },
+  "remotion-dev/skills#remotion-license": {
+    "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd"
+  },
+  "remotion-dev/skills#remotion-maps": {
+    "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd"
+  },
+  "remotion-dev/skills#remotion-markup": {
+    "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd"
+  },
+  "remotion-dev/skills#remotion-multimedia": {
+    "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd"
+  },
+  "remotion-dev/skills#remotion-render": {
+    "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd"
+  },
+  "remotion-dev/skills#remotion-saas": {
+    "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd"
+  },
+  "remotion-dev/skills#remotion-studio": {
+    "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd"
+  },
+  "remotion-dev/skills#remotion-upgrade": {
+    "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd"
+  },
   "vercel-labs/agent-desktop#agent-desktop": {
     "commit": "6956fe0716d9f34741482e9eb7a355c1c7d5b37f"
   },

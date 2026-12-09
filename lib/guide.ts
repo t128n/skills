@@ -96,6 +96,20 @@ export const GUIDE: Record<string, GuideEntry> = {
   webreel: { group: "tools", useWhen: "You want a scripted browser demo video." },
   handoff: { group: "tools", useWhen: "Another agent should continue from a compacted handoff." },
   "chief-of-staff": { group: "tools", useWhen: "Work should be delegated to fresh subagents with a memory wiki." },
+  "remotion-best-practices": { group: "tools", useWhen: "You are starting any Remotion video work and need the skill router." },
+  "remotion-create": { group: "tools", useWhen: "You are creating a new Remotion video project." },
+  "remotion-markup": { group: "tools", useWhen: "You are writing composition content, animation or effects." },
+  "remotion-interactivity": { group: "tools", useWhen: "Layers, timing and styles must stay editable in Remotion Studio." },
+  "remotion-elements": { group: "tools", useWhen: "A video needs ready-made titles, backgrounds, charts or caption styles." },
+  "remotion-render": { group: "tools", useWhen: "You are exporting a video, still image or timeline." },
+  "remotion-studio": { group: "tools", useWhen: "You want to preview a Remotion video." },
+  "remotion-upgrade": { group: "tools", useWhen: "Remotion and its related packages need upgrading." },
+  "remotion-captions": { group: "tools", useWhen: "A video needs transcribing, displaying or animating captions." },
+  "remotion-docs": { group: "tools", useWhen: "You need to search the Remotion documentation." },
+  "remotion-maps": { group: "tools", useWhen: "You are animating a map in Remotion." },
+  "remotion-multimedia": { group: "tools", useWhen: "You need media handling through Mediabunny." },
+  "remotion-saas": { group: "tools", useWhen: "You are building an app with Remotion." },
+  "remotion-license": { group: "tools", useWhen: "You have Remotion licensing questions or team management." },
 };
 
 export function guideFor(name: string): GuideEntry {
