@@ -3,6 +3,21 @@
   "anthropics/skills#skill-creator": {
     "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
   },
+  "ibelick/skills#device-frames": {
+    "commit": "aa3806d9817883d1c9d7a0a31d14d22d2da06571"
+  },
+  "ibelick/skills#extract-taste": {
+    "commit": "aa3806d9817883d1c9d7a0a31d14d22d2da06571"
+  },
+  "ibelick/skills#filming-software": {
+    "commit": "aa3806d9817883d1c9d7a0a31d14d22d2da06571"
+  },
+  "ibelick/skills#photographing-software": {
+    "commit": "aa3806d9817883d1c9d7a0a31d14d22d2da06571"
+  },
+  "ibelick/skills#session-reels": {
+    "commit": "aa3806d9817883d1c9d7a0a31d14d22d2da06571"
+  },
   "mattpocock/skills#ask-matt": {
     "commit": "9169c92c5e536f285f006f878095963b4afc675e"
   },
