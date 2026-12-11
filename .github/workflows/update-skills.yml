@@ -5,8 +5,11 @@ on:
     - cron: "0 6 * * *"
   workflow_dispatch:
 
-# This workflow only opens a pull request. Nothing is published until a person merges it,
-# and the merge triggers the Deploy skills workflow.
+# This workflow opens a pull request and enables auto-merge for it, but only when the
+# change is lockfile and vendor only and every check below passed. The merge triggers the
+# Deploy skills workflow, which needs SKILLS_TOKEN: a merge with GITHUB_TOKEN does not
+# start other workflows, so the site would stay stale. Without the secret the pull request
+# is left for a person to merge.
 concurrency:
   group: update-skills
   cancel-in-progress: false
@@ -42,8 +45,11 @@ jobs:
       - run: bun run skills:verify
 
       - name: Open or update the pull request
+        id: pr
         uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
         with:
+          # A person or an app token, so the push can start the Deploy skills workflow.
+          token: ${{ secrets.SKILLS_TOKEN || github.token }}
           commit-message: "chore(skills): update upstream skills"
           title: "chore(skills): update upstream skills"
           body-path: ${{ runner.temp }}/update-summary.md
@@ -52,3 +58,23 @@ jobs:
           # No add-paths: a pathspec such as vendor/sha256/** makes `git add` fail
           # when that directory does not exist (no site-sourced skills). The update
           # only changes skills.lock.json and vendor/, and dist/ is gitignored.
+
+      # Auto-merge is for the low-risk case only: lockfile and vendored skill files.
+      # Anything else waits for a person.
+      - name: Enable auto-merge
+        if: steps.pr.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ secrets.SKILLS_TOKEN || github.token }}
+          PR: ${{ steps.pr.outputs.pull-request-number }}
+          HAS_TOKEN: ${{ secrets.SKILLS_TOKEN != '' }}
+        run: |
+          if [ "$HAS_TOKEN" != "true" ]; then
+            echo "SKILLS_TOKEN is not set; leaving the pull request for review."
+            exit 0
+          fi
+          if gh pr view "$PR" --json files --jq '.files[].path' |
+            grep -qvE '^(skills\.lock\.json|vendor/)'; then
+            echo "The pull request touches more than the lockfile and vendor; leaving it for review."
+            exit 0
+          fi
+          gh pr merge "$PR" --squash --auto
