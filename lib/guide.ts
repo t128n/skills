@@ -55,6 +55,9 @@ export const GUIDE: Record<string, GuideEntry> = {
   "diagnosing-bugs": { group: "build", useWhen: "Something is broken, failing or slow." },
   "engineering-principles": { group: "build", useWhen: "Nontrivial code involves state, I/O, concurrency or retries." },
   "extract-taste": { group: "build", useWhen: "A site, image or video should become a measured taste canvas to build from." },
+  "refine-taste": { group: "build", useWhen: "An existing taste canvas should move closer to its source, version by version." },
+  "create-design-md": { group: "build", useWhen: "A product's design language should become a DESIGN.md for coding agents." },
+  "improve-ui": { group: "build", useWhen: "A UI surface needs an audit and plans for verified issues." },
 
   "code-review": { group: "review", useWhen: "You want a branch, PR or WIP diff reviewed against standards and spec." },
   rmslop: { group: "review", useWhen: "You want AI-written changes cleaned up without behavior changes." },
@@ -90,6 +93,8 @@ export const GUIDE: Record<string, GuideEntry> = {
   "setup-dream": { group: "setup", useWhen: "You want dream enabled once per repo." },
   "setup-writing-style": { group: "setup", useWhen: "The personal writing style file is missing or outdated." },
   "setup-matt-pocock-skills": { group: "setup", useWhen: "A repo is not yet configured for the engineering skills." },
+  "conventional-workflows": { group: "setup", useWhen: "CI workflow files, jobs or required checks need naming." },
+  "conventional-workspace": { group: "setup", useWhen: "A repo, resource or temp artifact needs its conventional place." },
   dream: { group: "setup", useWhen: "Session transcripts should be consolidated into the wiki." },
   "skill-creator": { group: "setup", useWhen: "You are creating, editing, evaluating or optimizing a skill." },
   wizard: { group: "setup", useWhen: "A human must perform setup steps the agent cannot." },

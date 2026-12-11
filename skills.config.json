@@ -34,6 +34,15 @@
       "skill": "defuddle"
     },
     {
+      "source": "t128n/conventional-workflows",
+      "skill": "conventional-workflows"
+    },
+    {
+      "source": "t128n/conventional-workspace",
+      "skill": "conventional-workspace",
+      "ref": "06de4740e474fc05b58bf4eb4055c221061a6a9f"
+    },
+    {
       "source": "mattpocock/skills",
       "exclude": [
         "git-guardrails-claude-code",
@@ -49,6 +58,10 @@
     },
     {
       "source": "ibelick/skills",
+      "skill": "create-design-md"
+    },
+    {
+      "source": "ibelick/skills",
       "skill": "device-frames"
     },
     {
@@ -61,7 +74,15 @@
     },
     {
       "source": "ibelick/skills",
+      "skill": "improve-ui"
+    },
+    {
+      "source": "ibelick/skills",
       "skill": "photographing-software"
+    },
+    {
+      "source": "ibelick/skills",
+      "skill": "refine-taste"
     },
     {
       "source": "ibelick/skills",
