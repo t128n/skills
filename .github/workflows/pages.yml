@@ -19,9 +19,23 @@ on:
       - "tsconfig.json"
       - "mise.toml"
       - ".github/workflows/pages.yml"
-  # Every pull request runs the build: it is the required check in protect_main, and a
-  # required check that a path filter skips would block the pull request forever.
   pull_request:
+    paths:
+      - "skills/**"
+      - "docs/**"
+      - "GLOSSARY.md"
+      - "README.md"
+      - "lib/**"
+      - "schemas/**"
+      - "vendor/**"
+      - "tests/**"
+      - "skills.config.json"
+      - "skills.lock.json"
+      - "package.json"
+      - "bun.lock"
+      - "tsconfig.json"
+      - "mise.toml"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 # Pull requests only build and verify, and a newer push cancels their older run.
