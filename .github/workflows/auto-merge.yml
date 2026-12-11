@@ -1,0 +1,45 @@
+name: Enable auto-merge
+
+# Every contributor's pull request merges itself once the required build check passed.
+# The ruleset protect_main requires that check, so auto-merge waits for it.
+# SKILLS_TOKEN makes the merge push start Deploy skills; with GITHUB_TOKEN it does not.
+
+on:
+  pull_request_target:
+    types: [opened, reopened, ready_for_review, synchronize]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: auto-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  auto-merge:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-slim
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      # Anyone can open a pull request from a fork, so this gates on the author, not on the source.
+      - name: Enable auto-merge for contributors
+        env:
+          GH_TOKEN: ${{ secrets.SKILLS_TOKEN || github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          ASSOCIATION: ${{ github.event.pull_request.author_association }}
+        run: |
+          case "$ASSOCIATION" in
+            OWNER | MEMBER | COLLABORATOR) ;;
+            *)
+              echo "The author is $ASSOCIATION, not a contributor; leaving the pull request for review."
+              exit 0
+              ;;
+          esac
+          if gh pr view "$PR" --json autoMergeRequest --jq '.autoMergeRequest != null' | grep -q true; then
+            echo "Auto-merge is already enabled."
+            exit 0
+          fi
+          gh pr merge "$PR" --squash --auto
