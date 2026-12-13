@@ -62,6 +62,7 @@ export const GUIDE: Record<string, GuideEntry> = {
   "code-review": { group: "review", useWhen: "You want a branch, PR or WIP diff reviewed against standards and spec." },
   rmslop: { group: "review", useWhen: "You want AI-written changes cleaned up without behavior changes." },
   "review-harness": { group: "review", useWhen: "You want a read-only checkup of your agent setup and its instructions." },
+  "review-fundamentals": { group: "review", useWhen: "You want a codebase scanned for engineering-fundamentals symptoms before agent-built changes." },
   "review-prompts": { group: "review", useWhen: "Instruction files or prompts feel stale, bloated or contradictory." },
   "web-design-guidelines": { group: "review", useWhen: "You are reviewing UI, accessibility or UX." },
   "ui-copy-guidelines": { group: "review", useWhen: "UI text narrates itself and should be cut to labels and data." },
