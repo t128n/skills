@@ -91,6 +91,9 @@
     {
       "source": "LeoStehlik/no-slop-ui",
       "skill": "no-slop-ui"
+    },
+    {
+      "source": "lucasmeijer/lucas-skills"
     }
   ]
 }
