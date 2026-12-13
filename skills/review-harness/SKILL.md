@@ -1,6 +1,6 @@
 ---
 name: review-harness
-description: "Review your agent setup and its instructions read-only across harnesses, covering context cost, duplication, stale or conflicting guidance, unused extensions, slow hooks and permission friction; report findings and offer fixes. Use when asked to check, audit or clean up an agent setup, harness, instructions, skills, MCP servers, hooks or permissions, or after a model upgrade."
+description: "Review an agent setup read-only across harnesses and report evidence-backed findings; change nothing until the user picks a fix. Use when asked for a setup checkup or to audit instructions, skills, MCP, hooks or permissions, or after a model upgrade or migration."
 ---
 
 # Review Harness
@@ -20,11 +20,24 @@ Review the agent setup for this repository and, with the user's permission, the 
 
 Identify the running harness from the request and direct session evidence (harness metadata, available native commands, or environment variable names without their values). Use configuration-file presence only to identify other harnesses that may be configured; it does not prove which harness is running. Distinguish compatibility folders read by another harness from a separately active harness.
 
-List the running harness with its evidence, then other harnesses with configuration in the repository or in the global locations the user authorized you to inspect. If uncertain, ask rather than guess.
+List the running harness with its evidence, then other harnesses with configuration in the repository or in the global locations the user authorized you to inspect. If uncertain, ask rather than guess. Done when the running harness is named with its evidence, or the question is put to the user.
 
-## 2. Load relevant reference
+## 2. Load the harness reference
 
-Read `references/harnesses/<harness>.md` for the running harness. Read another harness's reference only when that harness's configuration is relevant to checking loading or duplication. These reference files summarize vendor documentation; follow their source links if a path or diagnostic is unclear or may have changed. If no reference exists, consult that harness's official documentation and say which paths are documented and which remain uncertain.
+Load exactly the reference the branch needs, before the inventory:
+
+- Running harness is Claude Code: [claude-code](references/harnesses/claude-code.md).
+- Running harness is Codex: [codex](references/harnesses/codex.md).
+- Running harness is OpenCode: [opencode](references/harnesses/opencode.md).
+- Running harness is GitHub Copilot CLI: [github-copilot](references/harnesses/github-copilot.md).
+- Running harness is Gemini CLI: [gemini-cli](references/harnesses/gemini-cli.md).
+- Running harness is Amp: [amp](references/harnesses/amp.md).
+- Running harness is Grok Build: [grok-build](references/harnesses/grok-build.md) — pick its Agents Window or Terminal UI section first; the surfaces have different paths and diagnostics.
+- Another harness's files are loaded by the running harness, or duplication across harnesses is in question: that harness's reference too.
+- A path or diagnostic is unclear or may have changed: the official doc linked in that surface's row of the reference.
+- No reference exists for the harness: its official documentation; say which paths are documented and which remain uncertain.
+
+Done when the running harness's reference is loaded.
 
 ## 3. Inventory the setup
 
@@ -42,18 +55,19 @@ If an item cannot be inspected safely or loading cannot be established, state wh
 
 ## 4. Setup checkup
 
+Apply `writing-for-agents` to every check below — context cost, cache, disclosure, duplication, sprawl are its leading words for what follows; do not restate its method here.
+
 Give each check a verdict: finding, none, or not checkable (with a reason).
 
 - **Context cost:** compare always-loaded items by byte size and identify disproportionately large files.
 - **Duplication:** identify repeated guidance across local and checked-in files, or across harnesses that actually load the same files.
-- **Derivable content:** identify setup guidance that can be derived from repository files, such as directory structure, dependencies or script names.
+- **Cache (derivable content):** identify setup guidance that can be derived from repository files, such as directory structure, dependencies or script names.
 - **Disclosure:** find always-loaded guidance that applies only to some tasks and could move to an on-demand skill or a nested instruction file.
 - **Unused extensions:** assess skills, MCP servers, plugins and extensions only against available usage evidence; otherwise say usage is unknown.
 - **Slow hooks:** check hooks on frequent events and commands likely to be slow; use recorded timing when available and label estimates.
 - **Permission friction:** identify read-only operations that repeatedly prompt for approval, using permission settings or prompt evidence when available.
 
 Use actual evidence for each finding. A possible improvement without evidence is a suggestion, not a finding.
-Apply `writing-for-agents` guidance when evaluating disclosure; do not duplicate its writing advice here.
 
 ## 5. Prompt audit
 
@@ -62,6 +76,8 @@ Run the prompt-audit method in `review-prompts` on the instruction files, skills
 ## 6. Report
 
 Report the harness identification and inventory scope, then a table of findings with these columns: check, file and line or diagnostic, evidence, proposed fix, and file(s) a fix would touch. Include a verdict for every check, even when it found nothing or could not be completed. Order findings by likely context saved or confusion removed. Do not include secret values or unnecessary personal content.
+
+Include the inventory itself — path, scope, loading status, size for always-loaded items — so the user can find each item without re-running the review.
 
 Ask which fixes the user wants. Until the user chooses, leave all files unchanged.
 
