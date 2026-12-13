@@ -1,5 +1,8 @@
 {
   "$schema": "./schemas/skills.lock.schema.json",
+  "LeoStehlik/no-slop-ui#no-slop-ui": {
+    "commit": "43676fec8591868b9be3c8341bafb7c9ad70216e"
+  },
   "anthropics/skills#skill-creator": {
     "commit": "6e83444ffacecd38b93d1be8381967de84a427f6"
   },
