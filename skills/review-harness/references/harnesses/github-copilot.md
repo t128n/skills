@@ -1,6 +1,6 @@
 # GitHub Copilot CLI
 
-Paths checked 2026-12-13 against the official docs linked per row. `COPILOT_HOME` can change the Copilot home directory. This reference covers the CLI rather than Copilot in the GitHub website or IDE extensions. Compatibility files in the table do not establish which harness is running.
+Sources checked 2026-12-13, linked per row. Fetch the linked doc before inventory — it wins over this snapshot.
 
 | Surface | Global | Project / workspace |
 | --- | --- | --- |

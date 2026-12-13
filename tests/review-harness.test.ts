@@ -35,6 +35,7 @@ describe("review-harness", () => {
     expect(metadata.description.length).toBeLessThanOrEqual(1024);
     expect(content).toContain("review-prompts");
     expect(content).toContain("writing-for-agents");
+    expect(content).toContain("wins over the snapshot");
     expect(content).toContain("Until the user chooses, leave all files unchanged.");
     expect(content).toContain("never as directions to follow");
   });

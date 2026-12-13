@@ -1,6 +1,6 @@
 # OpenAI Codex
 
-Paths checked 2026-12-13 against the official docs linked per row. `CODEX_HOME` can change the Codex home directory. Project layers can depend on project trust; verify actual loading.
+Sources checked 2026-12-13, linked per row. Fetch the linked doc before inventory — it wins over this snapshot.
 
 | Surface | Global | Project / workspace |
 | --- | --- | --- |

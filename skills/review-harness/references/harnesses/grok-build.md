@@ -1,6 +1,6 @@
 # Grok Build (formerly Cursor)
 
-Paths checked 2026-12-13 against the official docs linked per row. Cursor documentation redirects to Grok Build documentation ([rename announcement](https://grok.com/news/cursor-is-now-grok-build)). Two different surfaces exist — identify which one is running first, then use only that section's table: the paths are not interchangeable.
+Sources checked 2026-12-13, linked per row. Fetch the linked doc before inventory — it wins over this snapshot. Pick Agents Window or Terminal UI first; use only that section.
 
 ## Agents Window
 

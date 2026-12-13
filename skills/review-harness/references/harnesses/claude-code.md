@@ -1,6 +1,6 @@
 # Claude Code
 
-Paths checked 2026-12-13 against the official docs linked per row. Verify current behavior there, especially for version-dependent commands.
+Sources checked 2026-12-13, linked per row. Fetch the linked doc before inventory — it wins over this snapshot.
 
 | Surface | Global | Project / workspace |
 | --- | --- | --- |

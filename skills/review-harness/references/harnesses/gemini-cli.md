@@ -1,6 +1,6 @@
 # Gemini CLI
 
-Paths checked 2026-12-13 against the official docs linked per row. Instruction filenames can be configured (for example, `AGENTS.md`); verify the active configuration rather than assuming `GEMINI.md`. A configured filename or discovered file does not establish that it was loaded.
+Sources checked 2026-12-13, linked per row. Fetch the linked doc before inventory — it wins over this snapshot.
 
 | Surface | Global | Project / workspace |
 | --- | --- | --- |

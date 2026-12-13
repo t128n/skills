@@ -1,6 +1,6 @@
 # Amp
 
-Paths checked 2026-12-13 against the official docs linked per row. Some paths and surfaces below were not established by the cited documentation; mark them uncertain rather than assuming they are loaded.
+Sources checked 2026-12-13, linked per row. Fetch the linked doc before inventory — it wins over this snapshot.
 
 | Surface | Global | Project / workspace |
 | --- | --- | --- |

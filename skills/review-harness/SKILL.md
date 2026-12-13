@@ -34,7 +34,7 @@ Load exactly the reference the branch needs, before the inventory:
 - Running harness is Amp: [amp](references/harnesses/amp.md).
 - Running harness is Grok Build: [grok-build](references/harnesses/grok-build.md) — pick its Agents Window or Terminal UI section first; the surfaces have different paths and diagnostics.
 - Another harness's files are loaded by the running harness, or duplication across harnesses is in question: that harness's reference too.
-- A path or diagnostic is unclear or may have changed: the official doc linked in that surface's row of the reference.
+- A surface is in scope: fetch the official doc linked in that surface's row before inventory. The fetched doc wins over the snapshot table — references here are pointers, not copies, so paths and diagnostics stay current.
 - No reference exists for the harness: its official documentation; say which paths are documented and which remain uncertain.
 
 Done when the running harness's reference is loaded.

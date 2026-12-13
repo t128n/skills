@@ -1,6 +1,6 @@
 # OpenCode
 
-Paths checked 2026-12-13 against the official docs linked per row. OpenCode can load compatible instruction, skill and agent files from other harnesses; verify loading before counting or comparing them, and never treat compatible Claude or `.agents` files as proof that another harness is running.
+Sources checked 2026-12-13, linked per row. Fetch the linked doc before inventory — it wins over this snapshot.
 
 | Surface | Global | Project / workspace |
 | --- | --- | --- |
