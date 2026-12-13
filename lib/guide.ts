@@ -41,6 +41,7 @@ export const GUIDE: Record<string, GuideEntry> = {
   "to-tickets": { group: "decide", useWhen: "A plan or spec needs to become ordered, tracer-bullet tickets." },
   triage: { group: "decide", useWhen: "Incoming issues or external PRs need sorting and a brief." },
   "software-factory": { group: "decide", useWhen: "You are designing the tasks and services of a software factory." },
+  lplan: { group: "decide", useWhen: "You want alignment on what to build and how, as numbered proposals, before any code changes." },
 
   implement: { group: "build", useWhen: "You have a spec or tickets and want the work built." },
   "implement-spec": { group: "build", useWhen: "The output of to-spec or to-tickets should become code." },
@@ -104,6 +105,7 @@ export const GUIDE: Record<string, GuideEntry> = {
 
   "agent-desktop": { group: "tools", useWhen: "You must operate a desktop app through accessibility." },
   webreel: { group: "tools", useWhen: "You want a scripted browser demo video." },
+  "narrated-video": { group: "tools", useWhen: "You want a narrated screen recording with voiceover and karaoke subtitles." },
   "filming-software": { group: "tools", useWhen: "Software needs a product film that looks shot through a lens." },
   "photographing-software": { group: "tools", useWhen: "Software needs a photographic product image on a real-looking device." },
   "device-frames": { group: "tools", useWhen: "A screenshot, video or mockup goes inside device hardware." },

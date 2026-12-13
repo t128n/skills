@@ -30,6 +30,12 @@
   "ibelick/skills#session-reels": {
     "commit": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a"
   },
+  "lucasmeijer/lucas-skills#lplan": {
+    "commit": "fef030e782c9acc4304d5bbbf185610fb03f0bd9"
+  },
+  "lucasmeijer/lucas-skills#narrated-video": {
+    "commit": "fef030e782c9acc4304d5bbbf185610fb03f0bd9"
+  },
   "mattpocock/skills#ask-matt": {
     "commit": "8497ce434abe59d36dc159ef47d46b4f84912c4f"
   },
