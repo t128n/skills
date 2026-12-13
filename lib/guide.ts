@@ -58,6 +58,7 @@ export const GUIDE: Record<string, GuideEntry> = {
   "refine-taste": { group: "build", useWhen: "An existing taste canvas should move closer to its source, version by version." },
   "create-design-md": { group: "build", useWhen: "A product's design language should become a DESIGN.md for coding agents." },
   "improve-ui": { group: "build", useWhen: "A UI surface needs an audit and plans for verified issues." },
+  "no-slop-ui": { group: "build", useWhen: "Building or auditing a dashboard, form or table that must not look AI-generated." },
 
   "code-review": { group: "review", useWhen: "You want a branch, PR or WIP diff reviewed against standards and spec." },
   rmslop: { group: "review", useWhen: "You want AI-written changes cleaned up without behavior changes." },

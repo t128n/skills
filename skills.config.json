@@ -87,6 +87,10 @@
     {
       "source": "ibelick/skills",
       "skill": "session-reels"
+    },
+    {
+      "source": "LeoStehlik/no-slop-ui",
+      "skill": "no-slop-ui"
     }
   ]
 }
