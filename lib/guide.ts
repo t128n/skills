@@ -111,7 +111,7 @@ export const GUIDE: Record<string, GuideEntry> = {
   "device-frames": { group: "tools", useWhen: "A screenshot, video or mockup goes inside device hardware." },
   "session-reels": { group: "tools", useWhen: "Past coding sessions should become a swipeable reel feed." },
   handoff: { group: "tools", useWhen: "Another agent should continue from a compacted handoff." },
-  "chief-of-staff": { group: "tools", useWhen: "Work should be delegated to fresh subagents with a memory wiki." },
+  ea: { group: "tools", useWhen: "You want an executive assistant that delegates work and remembers it in a wiki." },
   "remotion-best-practices": { group: "tools", useWhen: "You are starting any Remotion video work and need the skill router." },
   "remotion-create": { group: "tools", useWhen: "You are creating a new Remotion video project." },
   "remotion-markup": { group: "tools", useWhen: "You are writing composition content, animation or effects." },
