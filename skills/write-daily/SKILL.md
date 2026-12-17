@@ -64,4 +64,4 @@ Problems:
 ## Boundaries
 
 - Read-only. Do not post, send or schedule the update, and do not change the tracker or GitHub.
-- Only hand the final text to the user. If they then ask you to send it, use `write-message`.
+- Only hand the final text to the user. Do not send it for them.
