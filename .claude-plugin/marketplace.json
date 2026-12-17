@@ -7,6 +7,7 @@
   "plugins": [
     {
       "name": "t128n-skills",
+      "displayName": "t128n skills",
       "source": "./",
       "description": "Agent skill collection"
     }

@@ -65,6 +65,7 @@ describe("hosted marketplace and plugin archives", () => {
     expect(marketplace.plugins).toHaveLength(1);
     const plugin = marketplace.plugins[0];
     expect(plugin.name).toBe(PLUGIN_NAME);
+    expect(plugin.displayName).toBe("t128n skills");
     expect(plugin.version).toBe(version);
     expect(plugin.source.source).toBe("archive");
 
@@ -94,6 +95,8 @@ describe("hosted marketplace and plugin archives", () => {
       expect(readFileSync(immutableManifestPath).equals(stableManifest)).toBe(true);
       const manifest = JSON.parse(stableManifest.toString("utf8"));
       expect(manifest.name).toBe(PLUGIN_NAME);
+      if (manifestPath === ".claude-plugin/plugin.json") expect(manifest.displayName).toBe("t128n skills");
+      else expect(manifest.extensions["com.openai"].interface.displayName).toBe("t128n skills");
       expect(manifest.version).toBe(version);
       const entries = zipEntries(join(paths.siteDir, PLUGIN_STABLE_DIR, zipFile));
       expect(entries).toContain(manifestPath);
