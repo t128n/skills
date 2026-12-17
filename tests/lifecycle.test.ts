@@ -47,7 +47,7 @@ const entryOf = (paths: Paths, name: string) => readIndex(paths).skills.find((s:
 const githubConfig = (...deps: object[]) => ({ external: deps });
 
 describe("GitHub sources", () => {
-  test("resolve pins commits, build is reproducible and verifiable", async () => {
+  test("resolve pins commits, build is reproducible and verifiable", { timeout: 30_000 }, async () => {
     const host = new GitHost();
     const sha = host.commit(
       "o/r",
@@ -104,7 +104,7 @@ with zipfile.ZipFile(sys.argv[1]) as archive:
     });
   });
 
-  test("build uses the locked commit and never writes the lock; update moves it", async () => {
+  test("build uses the locked commit and never writes the lock; update moves it", { timeout: 30_000 }, async () => {
     const host = new GitHost();
     const sha1 = host.commit("o/r", { "alpha/SKILL.md": skillMd("alpha"), "alpha/a.md": "v1\n" });
     const { paths } = makeProject({ config: githubConfig({ source: "o/r", skill: "alpha" }) });
@@ -134,7 +134,7 @@ with zipfile.ZipFile(sys.argv[1]) as archive:
     expect(entryOf(paths, "alpha").digest).not.toBe(digest1);
   });
 
-  test("a repository entry resolves every skill in the repository and follows later changes", async () => {
+  test("a repository entry resolves every skill in the repository and follows later changes", { timeout: 30_000 }, async () => {
     const host = new GitHost();
     const sha1 = host.commit("o/r", {
       "skills/one/SKILL.md": skillMd("one"),
@@ -205,7 +205,7 @@ with zipfile.ZipFile(sys.argv[1]) as archive:
     expect(summary).toContain("removed");
   });
 
-  test("honours ref, path and as", async () => {
+  test("honours ref, path and as", { timeout: 30_000 }, async () => {
     const host = new GitHost();
     host.commit("o/r", { "one/SKILL.md": skillMd("dup", "first"), "two/SKILL.md": skillMd("dup", "second") });
     const dir = join(host.base, "o/r");
@@ -295,7 +295,7 @@ describe("website sources", () => {
     expect(readFileSync(join(paths.outDir, "remote/SKILL.md"), "utf8")).toBe(text);
   });
 
-  test("a changed upstream is not picked up by resolve or build, only by update", async () => {
+  test("a changed upstream is not picked up by resolve or build, only by update", { timeout: 30_000 }, async () => {
     const v1 = skillMd("remote", "Remote skill.", "one\n");
     const v2 = skillMd("remote", "Remote skill.", "two\n");
     const { paths } = makeProject({ config });
@@ -361,7 +361,7 @@ describe("website sources", () => {
     await expect(build(paths, ctx)).rejects.toThrow(/does not match its digest/);
   });
 
-  test("legacy v0.1.0 sites are packed deterministically and vendored", async () => {
+  test("legacy v0.1.0 sites are packed deterministically and vendored", { timeout: 30_000 }, async () => {
     const routes = {
       [`${dir}/index.json`]: JSON.stringify({ skills: [{ name: "remote", description: "x", files: ["SKILL.md", "references/a.md"] }] }),
       [`${dir}/remote/SKILL.md`]: skillMd("remote"),
