@@ -43,6 +43,7 @@ const sampleSkills = {
   "multi/notes.txt": "Plain note.\n",
   "multi/scripts/run.sh": "#!/bin/sh\necho hi\n",
   "multi/code.tsx": "export const x = 1;\n",
+  "multi/.github/workflows/validate.yml": "name: validate\n",
   "multi/assets/logo.png": Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x00, 0xff]),
   "solo/SKILL.md": skillMd("solo", "Solo skill.", "Solo body.\n"),
 };
@@ -81,12 +82,14 @@ describe("Astro site output", () => {
 
     const archive = readFileSync(join(paths.outDir, "multi.tar.gz"));
     const archived = await readTarGz(archive, "multi");
+    expect(archived.map((file) => file.path)).toContain(".github/workflows/validate.yml");
     const archivedSkillMd = archived.find((file) => file.path === "SKILL.md")!;
     expect(readFileSync(join(paths.siteDir, "skill/multi/SKILL.md")).equals(archivedSkillMd.data)).toBe(true);
     expect(readFileSync(join(paths.siteDir, "skill/multi/references/guide.md"), "utf8")).toBe("Reference text.\n");
     expect(readFileSync(join(paths.siteDir, "skill/multi/notes.txt"), "utf8")).toBe("Plain note.\n");
     expect(existsSync(join(paths.siteDir, "skill/multi/scripts/run.sh"))).toBe(false);
     expect(existsSync(join(paths.siteDir, "skill/multi/code.tsx"))).toBe(false);
+    expect(existsSync(join(paths.siteDir, "skill/multi/.github/workflows/validate.yml"))).toBe(false);
     expect(existsSync(join(paths.siteDir, "skill/multi/assets/logo.png"))).toBe(false);
 
     const page = readFileSync(join(paths.siteDir, "skill/multi/index.html"), "utf8");
