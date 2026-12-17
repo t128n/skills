@@ -10,7 +10,7 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "t128n Skills",
+        "displayName": "t128n skills",
         "shortDescription": "Agent skill collection",
         "longDescription": "A curated collection of skills for engineering, research, writing, review and agent workflows.",
         "developerName": "t128n",

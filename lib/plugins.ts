@@ -46,6 +46,7 @@ export interface MarketplaceSource {
 
 export interface MarketplacePackageEntry {
   name: string;
+  displayName?: string;
   description: string;
   version: string;
   source: MarketplaceSource;
@@ -224,7 +225,7 @@ export function generatePlugins(outDir: string, registry: SkillRegistry): Plugin
     fail(".claude-plugin/marketplace.json: needs string name and object owner");
   }
   const claude = packages.claude;
-  const pluginManifest = JSON.parse(claude.manifest) as { name?: unknown; description?: unknown };
+  const pluginManifest = JSON.parse(claude.manifest) as { name?: unknown; displayName?: unknown; description?: unknown };
   const marketplace: Marketplace = {
     name: template.name,
     owner: template.owner as Record<string, unknown>,
@@ -233,6 +234,7 @@ export function generatePlugins(outDir: string, registry: SkillRegistry): Plugin
     plugins: [
       {
         name: typeof pluginManifest.name === "string" ? pluginManifest.name : PLUGIN_NAME,
+        ...(typeof pluginManifest.displayName === "string" ? { displayName: pluginManifest.displayName } : {}),
         description: typeof pluginManifest.description === "string" ? pluginManifest.description : "Agent skill collection",
         version,
         source: {

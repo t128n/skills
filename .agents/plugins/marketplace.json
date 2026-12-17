@@ -1,7 +1,7 @@
 {
   "name": "t128n",
   "interface": {
-    "displayName": "t128n Skills"
+    "displayName": "t128n skills"
   },
   "plugins": [
     {
