@@ -13,7 +13,7 @@ bun lib/index.ts build
 bun run build
 ```
 
-Generates `dist/` from `skills/`, `skills.config.json`, `skills.lock.json`, and `vendor/sha256/`. Never modifies `skills.lock.json`. Exits with `1` if the lockfile does not match `skills.config.json` or if `dist/` verification fails.
+Generates `dist/` from `skills/`, `skills.config.json`, `skills.lock.json`, and `vendor/sha256/`. Also generates the two web plugin ZIPs using Python 3 (required). Never modifies `skills.lock.json`. Exits with `1` if the lockfile does not match `skills.config.json` or if `dist/` verification fails.
 
 Concept: [Build and resolve](learn.md#build-and-resolve).
 

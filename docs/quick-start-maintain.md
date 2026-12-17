@@ -2,6 +2,8 @@
 
 Set up the repository locally, resolve pinned dependencies, build `dist/`, and verify the generated [skill pack](learn.md#skill-pack-and-discovery-index).
 
+Python 3 must be available as `python3` to generate the web plugin ZIPs.
+
 ## Steps
 
 1. Install dependencies with Bun:
@@ -30,4 +32,6 @@ Set up the repository locally, resolve pinned dependencies, build `dist/`, and v
 
 ## Result
 
-`dist/.well-known/agent-skills/index.json` and all skill artifacts are built and verified locally.
+`dist/.well-known/agent-skills/index.json` and all skill artifacts are built and verified locally. `dist/t128n-skills-chatgpt.zip` and `dist/t128n-skills-claude.zip` contain the same resolved skills in plugin format.
+
+Update the matching `version` fields in `plugin.json` and `.claude-plugin/plugin.json` when releasing a new plugin version. Public directory updates still require resubmission.

@@ -15,6 +15,7 @@ import type { Context } from "#lib/context.ts";
 import { publishDir, readVendored, recoverDist, stagingDirFor, withDistLock } from "#lib/filesystem.ts";
 import { guideFor, renderGuidePage } from "#lib/guide.ts";
 import { SkillRegistry } from "#lib/registry.ts";
+import { writePluginPackages } from "#lib/plugins.ts";
 import { buildGithubSkill } from "#lib/sources/github.ts";
 import { buildLocalSkills } from "#lib/sources/local.ts";
 import { publishSiteSkill } from "#lib/sources/site.ts";
@@ -94,6 +95,7 @@ export function writeSite(root: string, registry: SkillRegistry): void {
 /** Write the site into a scratch directory and check it like a deployment would be checked. */
 export async function stageAndVerify(root: string, registry: SkillRegistry): Promise<void> {
   writeSite(root, registry);
+  writePluginPackages(join(root, SITE_PREFIX), registry);
   const problems = await verifyDist(root);
   if (problems.length > 0) fail(`generated site is invalid:\n${problems.map((p) => `  ${p}`).join("\n")}`);
 }
