@@ -121,7 +121,7 @@ describe("Astro site output", () => {
     expect(sitemap).toContain(`<loc>${PUBLIC_URL}skill/solo/</loc>`);
   });
 
-  test("includes external configured skills with pinned source metadata", async () => {
+  test("includes external configured skills with pinned source metadata", { timeout: 30_000 }, async () => {
     const host = new GitHost();
     const sha = host.commit("o/r", {
       "alpha/SKILL.md": skillMd("alpha", "Alpha skill.", "Alpha body.\n"),

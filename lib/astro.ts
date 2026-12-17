@@ -13,6 +13,9 @@ import { MARKETPLACE_FILE, generatePlugins, pluginContentDigest, pluginVersion }
 import { artifactPath, type SkillRegistry } from "#lib/registry.ts";
 import { fail } from "#lib/utils.ts";
 
+// Builds are offline and deterministic: never send Astro telemetry.
+process.env.ASTRO_TELEMETRY_DISABLED = "1";
+
 const ASTRO_ROOT = fileURLToPath(new URL("..", import.meta.url));
 
 export interface BuildOverrides {
