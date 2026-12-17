@@ -1,6 +1,6 @@
 ---
 name: write-briefing
-description: "Synthesize notes or documents into audience-specific briefings: pre-reads, executive summaries, decision memos, status updates, handoffs. Use when the user asks for a briefing, summary or status update for a specific audience. Not for messages in the user's name (write-message), documentation (write-documentation), RFCs (write-rfc) or chat replies."
+description: "Synthesize notes or documents into audience-specific briefings: pre-reads, executive summaries, decision memos, status updates, handoffs. Use when the user asks for a briefing, summary or status update for a specific audience. Not for personal messages, documentation (write-documentation), RFCs (write-rfc) or chat replies."
 ---
 
 # Briefing

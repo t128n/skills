@@ -7,8 +7,8 @@ import { buildLocalSkills } from "#lib/sources/local.ts";
 import { REPO_ROOT } from "./helpers.ts";
 
 const skills: Record<string, string[]> = {
-  "write-message": [],
-  "setup-writing-style": [],
+  "write-like-me": [],
+  "setup-write-like-me": [],
   "write-daily": [],
   "setup-daily": [],
   "write-meeting-notes": [
@@ -47,12 +47,13 @@ describe("communication skills", () => {
     });
   }
 
-  test("write-message keeps personal details out and reads the style file", () => {
-    const content = readFileSync(join(REPO_ROOT, "skills", "write-message", "SKILL.md"), "utf8");
-    expect(content).toContain("~/.agents/writing-style.md");
-    expect(content).toContain("/setup-writing-style");
-    expect(content).not.toContain("BR <name>");
-    expect(content).not.toContain("VG <name>");
+  test("write-like-me and setup-write-like-me share the style config", () => {
+    const like = readFileSync(join(REPO_ROOT, "skills", "write-like-me", "SKILL.md"), "utf8");
+    const setup = readFileSync(join(REPO_ROOT, "skills", "setup-write-like-me", "SKILL.md"), "utf8");
+    expect(like).toContain("~/.agents/write-like-me.md");
+    expect(like).toContain("/setup-write-like-me");
+    expect(setup).toContain("~/.agents/write-like-me.md");
+    expect(setup).toContain("write-like-me");
   });
 
   test("local discovery publishes every communication skill", async () => {

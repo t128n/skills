@@ -1,6 +1,6 @@
 ---
 name: write-documentation
-description: "Write or revise official technical documentation (guidelines, how-tos, tutorials, reference, explanations, READMEs) in German or English, following the project's style guide. Use when asked to write, rewrite or extend project docs. Not for specs, tickets, ADRs, RFCs (write-rfc), briefings (write-briefing) or messages (write-message)."
+description: "Write or revise official technical documentation (guidelines, how-tos, tutorials, reference, explanations, READMEs) in German or English, following the project's style guide. Use when asked to write, rewrite or extend project docs. Not for specs, tickets, ADRs, RFCs (write-rfc), briefings (write-briefing) or personal messages."
 ---
 
 # Write documentation
