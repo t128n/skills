@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createSatteriMarkdownProcessor } from "@astrojs/markdown-satteri";
@@ -17,6 +17,8 @@ import { fail } from "#lib/utils.ts";
 process.env.ASTRO_TELEMETRY_DISABLED = "1";
 
 const ASTRO_ROOT = fileURLToPath(new URL("..", import.meta.url));
+const GLOBAL_INSTRUCTIONS_SOURCE = join(ASTRO_ROOT, "instructions", "global.md");
+const GLOBAL_INSTRUCTIONS_FILE = "global.md";
 
 export interface BuildOverrides {
   config: Config;
@@ -157,6 +159,7 @@ export function writeGeneratedSite(outDir: string, loaded: LoadedSite): void {
       writeFileSync(full, file.data);
     }
   }
+  writeFileSync(join(outDir, GLOBAL_INSTRUCTIONS_FILE), readFileSync(GLOBAL_INSTRUCTIONS_SOURCE));
   writeFileSync(join(outDir, "guide.html"), guideRedirectHtml());
   writeFileSync(join(outDir, "sitemap.xml"), sitemapXml(model));
   writeFileSync(

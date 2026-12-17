@@ -48,6 +48,20 @@ const updateSkill = site.skills.find((skill) => skill.name === "update-t128n-ski
     </section>
 
     <section>
+        <h2>Global engineering instructions</h2>
+        <p>
+            Optionally merge the short, always-loaded <a href={`${base}global.md`}>global engineering instructions</a>
+            into your agent's native user instructions. It is not a skill and is not part of the skill pack.
+        </p>
+        <pre><code>bunx github:t128n/skills --agent codex</code></pre>
+        <p>
+            Use <code>--agent claude</code> or <code>--agent opencode</code> for other agents.
+            Existing content is preserved in a marked block; re-run the command to update it, or add
+            <code>--remove</code> to delete the block.
+        </p>
+    </section>
+
+    <section>
         <h2>Manual upload fallback</h2>
         <p>
             For chat clients without a terminal or personal-skill API, open a skill's canonical page in the

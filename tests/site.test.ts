@@ -62,6 +62,11 @@ describe("Astro site output", () => {
     const catalog = readCatalog(paths.dist);
     expect(catalog.skills.map((entry: { name: string }) => entry.name)).toEqual(["multi", "solo"]);
 
+    const canonicalProfile = readFileSync(join(REPO_ROOT, "instructions", "global.md"));
+    expect(readFileSync(join(paths.siteDir, "global.md")).equals(canonicalProfile)).toBe(true);
+    expect(index.skills.some((entry: { name: string }) => entry.name === "global")).toBe(false);
+    expect(catalog.skills.some((entry: { name: string }) => entry.name === "global")).toBe(false);
+
     for (const entry of catalog.skills) {
       const indexEntry = index.skills.find((candidate: { name: string }) => candidate.name === entry.name);
       expect(entry.digest).toBe(indexEntry.digest);
@@ -112,6 +117,8 @@ describe("Astro site output", () => {
     expect(quickstart).toContain(`npx skills add ${PUBLIC_URL} -g`);
     expect(quickstart).toContain("setup-t128n-skills");
     expect(quickstart).toContain("update-t128n-skills");
+    expect(quickstart).toContain("/skills/global.md");
+    expect(quickstart).toContain("bunx github:t128n/skills --agent codex");
 
     const guide = readFileSync(join(paths.siteDir, "guide.html"), "utf8");
     expect(guide).toContain('http-equiv="refresh"');
@@ -160,6 +167,7 @@ describe("Astro site output", () => {
     const { paths } = makeProject({ skills: sampleSkills });
     await build(paths, httpContext());
     rmSync(join(paths.siteDir, "skill/multi/references/guide.md"));
+    rmSync(join(paths.siteDir, "global.md"));
     writeFileSync(join(paths.siteDir, "guide.html"), "<!doctype html><p>old guide</p>");
     mkdirSync(join(paths.siteDir, "guide"), { recursive: true });
     writeFileSync(join(paths.siteDir, "guide/index.html"), "<h1>old guide</h1>");
@@ -168,6 +176,7 @@ describe("Astro site output", () => {
     writeFileSync(join(paths.siteDir, "catalog.json"), JSON.stringify(catalog, null, 2));
     const problems = (await verifyDist(paths.dist)).join("\n");
     expect(problems).toMatch(/raw skill file skill\/multi\/references\/guide\.md is missing/);
+    expect(problems).toMatch(/global\.md is missing/);
     expect(problems).toMatch(/guide\.html does not redirect/);
     expect(problems).toMatch(/guide\/index\.html must not be published/);
     expect(problems).toMatch(/catalog\.json: multi digest differs from index\.json/);

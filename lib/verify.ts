@@ -454,6 +454,7 @@ export async function verifyDist(dist: string): Promise<string[]> {
     "quickstart/index.html",
     "catalog/index.html",
     "catalog.json",
+    "global.md",
     "guide.html",
     "sitemap.xml",
     "robots.txt",
@@ -658,6 +659,7 @@ export async function verifyDeployed(baseUrl: string): Promise<string[]> {
     }
   }
   for (const css of ["open.css", "site.css"]) await get(new URL(css, base), "css");
+  await get(new URL("global.md", base), "text");
 
   const guideHtml = await get(new URL("guide.html", base), "html");
   if (guideHtml) {

@@ -2,6 +2,9 @@
   "name": "skills-site",
   "private": true,
   "type": "module",
+  "bin": {
+    "skills-instructions": "./instructions/cli.ts"
+  },
   "imports": {
     "#lib/*": "./lib/*"
   },

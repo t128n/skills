@@ -11,7 +11,7 @@ function makeTempDocsRepo(): string {
   for (const rel of ["package.json", "README.md", "GLOSSARY.md"]) {
     cpSync(join(REPO_ROOT, rel), join(dir, rel));
   }
-  for (const rel of ["docs", "schemas", "lib"]) {
+  for (const rel of ["docs", "instructions", "schemas", "lib"]) {
     cpSync(join(REPO_ROOT, rel), join(dir, rel), { recursive: true });
   }
   return dir;
