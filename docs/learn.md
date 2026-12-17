@@ -46,7 +46,7 @@ Next: importing [external skills](#external-skill).
 
 Copying third-party skills into `skills/` mixes local edits with upstream code and hides where a skill came from.
 
-An **external skill** is a [skill](#skill) declared in `skills.config.json` under [`external`](reference.md#external). You can import a single skill from GitHub with [`githubSource`](reference.md#githubsource), an entire repository with [`repoSource`](reference.md#reposource), or a skill from another discovery site with [`siteSource`](reference.md#sitesource).
+An **external skill** is a [skill](#skill) declared in `skills.config.json` under [`external`](reference.md#external). You can import a single skill from GitHub with [`githubSource`](reference.md#githubsource), an entire repository with [`repoSource`](reference.md#reposource), a whole plugin tree with [`pluginSource`](reference.md#pluginsource), or a skill from another discovery site with [`siteSource`](reference.md#sitesource).
 
 ```json
 {
@@ -61,6 +61,16 @@ An **external skill** is a [skill](#skill) declared in `skills.config.json` unde
 ```
 
 External skills require pinning so builds stay reproducible. That is the job of the [lockfile and vendor store](#lockfile-and-vendor-store).
+
+## Plugin source
+
+Some upstream workflows are plugins, not loose skill directories: a `plugin.json` manifest, skills under `skills/`, and references between sibling skills at `../<name>/SKILL.md`. Copying one skill breaks those paths, and manual renames break in-skill references.
+
+A **plugin source** is declared with [`pluginSource`](reference.md#pluginsource). It validates the Agent Plugins layout (`plugin.json` plus `skills/<name>/SKILL.md`) and resolves every skill at one locked commit as flat sibling skills:
+
+- `renames` maps a colliding upstream name to a published name and rewrites frontmatter, Markdown links, slash commands and prose references across the plugin.
+- Links to sibling skills are rewritten for the flat layout; links to non-skill plugin files such as docs or agents point at the pinned upstream GitHub commit.
+- Each published skill keeps its own folder, so playbooks, references and scripts inside it ship with it. Builds fail on any dangling skill reference.
 
 ## Lockfile and vendor store
 

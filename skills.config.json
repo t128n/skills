@@ -94,6 +94,14 @@
     },
     {
       "source": "lucasmeijer/lucas-skills"
+    },
+    {
+      "source": "cursor/plugins",
+      "plugin": "pstack",
+      "renames": {
+        "tdd": "pstack-tdd",
+        "teach": "pstack-teach"
+      }
     }
   ]
 }

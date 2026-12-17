@@ -210,6 +210,30 @@ Imports every skill in a GitHub repository. Required field: `source` (`owner/rep
 
 Concept: [External skill](learn.md#external-skill).
 
+### `pluginSource`
+
+```json
+{
+  "$schema": "./schemas/skills.config.schema.json",
+  "external": [
+    {
+      "source": "cursor/plugins",
+      "plugin": "pstack",
+      "ref": "main",
+      "exclude": ["unwanted-skill"],
+      "renames": {
+        "tdd": "pstack-tdd",
+        "teach": "pstack-teach"
+      }
+    }
+  ]
+}
+```
+
+Imports an Agent Plugins plugin from a GitHub repository. Required fields: `source` (`owner/repo`) and `plugin` (path to the plugin directory inside the repository, or `.` for a root plugin). Optional fields: `ref`, `exclude`, and `renames` (upstream skill name to published name map). Publishes every skill below `<plugin>/skills/` at one locked commit.
+
+Concept: [Plugin source](learn.md#plugin-source).
+
 ### `siteSource`
 
 ```json

@@ -8,7 +8,12 @@
     "external": {
       "type": "array",
       "items": {
-        "oneOf": [{ "$ref": "#/$defs/githubSource" }, { "$ref": "#/$defs/repoSource" }, { "$ref": "#/$defs/siteSource" }]
+        "oneOf": [
+          { "$ref": "#/$defs/githubSource" },
+          { "$ref": "#/$defs/repoSource" },
+          { "$ref": "#/$defs/pluginSource" },
+          { "$ref": "#/$defs/siteSource" }
+        ]
       }
     }
   },
@@ -42,6 +47,23 @@
         "exclude": { "type": "array", "items": { "$ref": "#/$defs/skillName" }, "uniqueItems": true }
       },
       "required": ["source"],
+      "additionalProperties": false
+    },
+    "pluginSource": {
+      "description": "A plugin from a GitHub repository that follows the Agent Plugins layout: a `plugin.json` manifest and skills under `skills/`. Every skill is published at one locked commit; resolved skills are listed in the lockfile.",
+      "type": "object",
+      "properties": {
+        "source": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+        "plugin": { "type": "string", "minLength": 1 },
+        "ref": { "type": "string", "minLength": 1 },
+        "exclude": { "type": "array", "items": { "$ref": "#/$defs/skillName" }, "uniqueItems": true },
+        "renames": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/skillName" },
+          "additionalProperties": { "$ref": "#/$defs/skillName" }
+        }
+      },
+      "required": ["source", "plugin"],
       "additionalProperties": false
     },
     "siteSource": {

@@ -1,6 +1,6 @@
 # t128n/skills
 
-Agent skill collection publishing an Agent Skills Discovery v0.2.0 directory and web plugin ZIPs for ChatGPT and Claude at `https://t128n.github.io/skills/`.
+Agent skill collection publishing an Agent Skills Discovery v0.2.0 directory and web plugin ZIPs for ChatGPT and Claude at `https://t128n.github.io/skills/`, including the pinned pstack workflow for plain `AGENTS.md` harnesses.
 
 ## Documentation
 

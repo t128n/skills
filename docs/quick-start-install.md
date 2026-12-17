@@ -53,3 +53,29 @@ The GitHub repository also provides marketplaces for the **own skills only** (th
 Use either the repository marketplace for own skills or the ZIP for the full pack; they share a plugin name. Marketplace import requires an eligible account and is not public-directory publication.
 
 Plugin packaging does not make local CLI tools, repository access, desktop automation or specific agent features available in web chat. Review each skill's prerequisites, upstream licensing and platform scan findings before installing or submitting it.
+
+## Install the pstack workflow
+
+pstack is imported from the official `cursor/plugins` repository as an Agent Plugins plugin and published as a flat set of [skills](learn.md#skill). The collision-renamed skills are `pstack-tdd` and `pstack-teach`; their upstream names are `tdd` and `teach`. The `poteto-mode` skill carries the playbooks, `worker.md`, references and scripts; links to upstream guide docs and agent prompts point at the pinned GitHub copy.
+
+1. Install the pstack skills with the same discovery index:
+
+   ```sh
+   npx skills add https://t128n.github.io/skills/ -g
+   ```
+
+   Select `poteto-mode`, `poteto-help`, `setup-pstack`, `pstack-tdd`, `pstack-teach`, every `principle-*` skill, and the other pstack skills you want.
+
+2. For a plain `AGENTS.md` harness, read the [pstack harness adapter](harness/agents.md) once per session. A minimal router block for your repository's `AGENTS.md` is below; replace `<skills-dir>` with your harness's skills folder and link the adapter from its installed path:
+
+   ```text
+   <!-- pstack:start -->
+   ## pstack workflow
+
+   Read the pstack harness adapter once per session. It maps pstack's Cursor names to this harness and names the steps to skip.
+
+   For rigorous work, read `<skills-dir>/poteto-mode/SKILL.md` in full and follow it. It routes to the playbooks in `<skills-dir>/poteto-mode/playbooks/` and to the sibling pstack skills. Collision-renamed skills: `tdd` is `pstack-tdd` and `teach` is `pstack-teach`.
+
+   Principles are the sibling `principle-*` skills. Apply a principle by reading its `SKILL.md` from `<skills-dir>/<principle-name>/SKILL.md`.
+   <!-- pstack:end -->
+   ```

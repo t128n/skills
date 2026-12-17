@@ -6,6 +6,186 @@
   "anthropics/skills#skill-creator": {
     "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
   },
+  "cursor/plugins#architect": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#arena": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#automate-me": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#benchmark-checklist": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#blast-radius": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#bro": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#correct": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#create-formal-verification-skill": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#create-verification-skill": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#figure-it-out": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#how": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#in-your-own-words": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#interrogate": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#ketchup": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#ketchup-video": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#maintain-formal-verification-skill": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#maintain-verification-skill": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#make-bot-ui": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#no-comments": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#no-prose": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#poteto-help": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#poteto-mode": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#principle-attack-the-premise": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#principle-boundary-discipline": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#principle-build-the-lever": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#principle-encode-lessons-in-structure": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#principle-exhaust-the-design-space": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#principle-experience-first": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#principle-explain-the-number": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#principle-fix-root-causes": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#principle-foundational-thinking": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#principle-guard-the-context-window": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#principle-laziness-protocol": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#principle-make-operations-idempotent": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#principle-migrate-callers-then-delete-legacy-apis": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#principle-minimize-reader-load": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#principle-model-the-domain": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#principle-never-block-on-the-human": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#principle-outcome-oriented-execution": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#principle-prove-it-works": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#principle-redesign-from-first-principles": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#principle-separate-before-serializing-shared-state": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#principle-sequence-verifiable-units": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#principle-subtract-before-you-add": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#principle-test-behavior-not-implementation": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#principle-type-system-discipline": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#recall": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#reflect": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#reframe": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#setup-pstack": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#sharpen": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#show-me-your-work": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#statechart": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#swarm": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#tdd": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#teach": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#technical-writing": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#typescript-best-practices": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#unslop": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
+  "cursor/plugins#why": {
+    "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052"
+  },
   "ibelick/skills#create-design-md": {
     "commit": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a"
   },

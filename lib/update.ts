@@ -5,6 +5,8 @@ import {
   depKey,
   expandConfig,
   isGithubDep,
+  isPluginDep,
+  isPluginSkillDep,
   isRepoDep,
   loadConfig,
   loadLock,
@@ -21,6 +23,7 @@ import { type Published } from "#lib/registry.ts";
 import { stageAndVerify } from "#lib/build.ts";
 import { isScriptFile } from "#lib/catalog.ts";
 import { buildGithubSkill, listGithubSkills, resolveGithubCommit } from "#lib/sources/github.ts";
+import { buildPluginSkill, listPluginSkills } from "#lib/sources/plugin.ts";
 import { fetchSiteArtifact, publishSiteSkill } from "#lib/sources/site.ts";
 import { fail, sha256 } from "#lib/utils.ts";
 
@@ -38,12 +41,17 @@ async function resolveAll(
   const next: Lock = {};
   for (const dep of config.external) {
     const key = depKey(dep);
-    if (isRepoDep(dep)) {
-      const explicit = new Set(config.external.filter(isGithubDep).filter((d) => d.source === dep.source).map(depKey));
+    if (isRepoDep(dep) || isPluginDep(dep)) {
+      const explicit = new Set(
+        config.external.filter((d) => isGithubDep(d) || isPluginSkillDep(d)).filter((d) => d.source === dep.source).map(depKey),
+      );
       const kept = Object.entries(before).find(([k, v]) => coveredBy(dep, k) && !explicit.has(k) && "commit" in v);
       const commit = mode === "resolve" && kept ? (kept[1] as { commit: string }).commit : ctx.git.resolveCommit(dep.source, dep.ref);
+      const skills = isPluginDep(dep)
+        ? listPluginSkills(dep.source, dep.plugin, commit, ctx)
+        : listGithubSkills(dep.source, commit, ctx);
       let count = 0;
-      for (const skill of listGithubSkills(dep.source, commit, ctx)) {
+      for (const skill of skills) {
         const skillKey = `${dep.source}#${skill}`;
         if (!coveredBy(dep, skillKey) || explicit.has(skillKey)) continue;
         next[skillKey] = { commit };
@@ -53,11 +61,14 @@ async function resolveAll(
       continue;
     }
     const existing = before[key];
+    const commitDep = isGithubDep(dep) || isPluginSkillDep(dep);
     // `resolve` keeps approved resolutions; `update` replaces all of them.
-    const keep = mode === "resolve" && existing !== undefined && "commit" in existing === isGithubDep(dep);
+    const keep = mode === "resolve" && existing !== undefined && ("commit" in existing) === commitDep;
 
     if (isGithubDep(dep)) {
       next[key] = keep ? existing : { commit: resolveGithubCommit(dep, ctx) };
+    } else if (isPluginSkillDep(dep)) {
+      next[key] = keep ? existing : { commit: ctx.git.resolveCommit(dep.source, dep.ref) };
     } else if (keep && "digest" in existing) {
       if (!hasVendored(paths.vendor, existing.digest)) {
         const artifact = await fetchSiteArtifact(dep, ctx);
@@ -135,8 +146,15 @@ function describeFileChanges(before: Published | undefined, after: Published | u
 async function previousSkill(dep: ConcreteDep, before: Lock, paths: Paths, ctx: Context): Promise<Published | undefined> {
   const entry = before[depKey(dep)];
   try {
-    if (isGithubDep(dep) && entry && "commit" in entry) return await buildGithubSkill(dep, entry.commit, ctx);
-    if (!isGithubDep(dep) && entry && "digest" in entry) return await publishSiteSkill(dep, readVendored(paths.vendor, entry.digest));
+    if (isPluginSkillDep(dep)) {
+      if (entry && "commit" in entry) return await buildPluginSkill(dep, entry.commit, ctx);
+      return undefined;
+    }
+    if (isGithubDep(dep)) {
+      if (entry && "commit" in entry) return await buildGithubSkill(dep, entry.commit, ctx);
+      return undefined;
+    }
+    if (entry && "digest" in entry) return await publishSiteSkill(dep, readVendored(paths.vendor, entry.digest));
   } catch {
     // The old revision may be gone; the summary then lists the new files only.
   }
@@ -144,7 +162,7 @@ async function previousSkill(dep: ConcreteDep, before: Lock, paths: Paths, ctx: 
 }
 
 function link(dep: ConcreteDep | undefined, change: LockChange): string {
-  if (dep && isGithubDep(dep) && change.from && change.to) {
+  if (dep && (isGithubDep(dep) || isPluginSkillDep(dep)) && change.from && change.to) {
     return `[compare](https://github.com/${dep.source}/compare/${change.from}...${change.to})`;
   }
   return "";

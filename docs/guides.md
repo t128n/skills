@@ -8,7 +8,7 @@ Import a third-party [skill](learn.md#skill) into the [skill pack](learn.md#skil
 
 **Assumes:** [External skill](learn.md#external-skill), [Lockfile and vendor store](learn.md#lockfile-and-vendor-store), and [Build and resolve](learn.md#build-and-resolve).
 
-1. Add an entry to [`external`](reference.md#external) in `skills.config.json` using [`githubSource`](reference.md#githubsource), [`repoSource`](reference.md#reposource), or [`siteSource`](reference.md#sitesource):
+1. Add an entry to [`external`](reference.md#external) in `skills.config.json` using [`githubSource`](reference.md#githubsource), [`repoSource`](reference.md#reposource), [`pluginSource`](reference.md#pluginsource), or [`siteSource`](reference.md#sitesource):
 
    ```json
    {

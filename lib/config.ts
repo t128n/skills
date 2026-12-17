@@ -26,8 +26,28 @@ export interface RepoDep {
   exclude?: string[];
 }
 
-export type ConcreteDep = GithubDep | SiteDep;
-export type Dep = ConcreteDep | RepoDep;
+/** A whole plugin tree: skills, docs, agents and README shipped as one unit. */
+export interface PluginDep {
+  source: string;
+  plugin: string;
+  ref?: string;
+  exclude?: string[];
+  renames?: Record<string, string>;
+}
+
+/** One skill of an expanded plugin tree, keyed in the lockfile by its upstream name. */
+export interface PluginSkillDep {
+  source: string;
+  plugin: string;
+  skill: string;
+  as: string;
+  ref?: string;
+  renames: Record<string, string>;
+}
+
+export type CollectionDep = RepoDep | PluginDep;
+export type ConcreteDep = GithubDep | SiteDep | PluginSkillDep;
+export type Dep = ConcreteDep | CollectionDep;
 export type LockEntry = { commit: string } | { digest: string };
 export type Lock = Record<string, LockEntry>;
 
@@ -64,15 +84,23 @@ function schemaErrors(validate: { errors?: unknown }): string {
 }
 
 export function isRepoDep(dep: Dep): dep is RepoDep {
-  return "source" in dep && !("skill" in dep);
+  return "source" in dep && !("skill" in dep) && !("plugin" in dep);
+}
+
+export function isPluginDep(dep: Dep): dep is PluginDep {
+  return "plugin" in dep && !("skill" in dep);
+}
+
+export function isPluginSkillDep(dep: Dep): dep is PluginSkillDep {
+  return "plugin" in dep && "skill" in dep;
 }
 
 export function isGithubDep(dep: Dep): dep is GithubDep {
-  return "source" in dep && "skill" in dep;
+  return "source" in dep && "skill" in dep && !("plugin" in dep);
 }
 
-/** Does a repository entry cover this lockfile key? */
-export function coveredBy(repo: RepoDep, key: string): boolean {
+/** Does a repository or plugin entry cover this lockfile key? */
+export function coveredBy(repo: CollectionDep, key: string): boolean {
   const prefix = `${repo.source}#`;
   return key.startsWith(prefix) && !(repo.exclude ?? []).includes(key.slice(prefix.length));
 }
@@ -88,8 +116,8 @@ export function normalizeSite(site: string): string {
 }
 
 export function depKey(dep: Dep): string {
-  if (isRepoDep(dep)) return `${dep.source}#*`;
-  return `${isGithubDep(dep) ? dep.source : normalizeSite(dep.site)}#${dep.skill}`;
+  if (isRepoDep(dep) || isPluginDep(dep)) return `${dep.source}#*`;
+  return `${isGithubDep(dep) || isPluginSkillDep(dep) ? dep.source : normalizeSite((dep as SiteDep).site)}#${dep.skill}`;
 }
 
 export function publishedName(dep: ConcreteDep): string {
@@ -104,10 +132,17 @@ export function parseConfig(raw: unknown, label = "skills.config.json"): Config 
   const names = new Map<string, string>();
   for (const dep of config.external) {
     if (isGithubDep(dep) && dep.path !== undefined) safeRelativePath(dep.path, `${label} "path"`);
+    if (isPluginDep(dep)) {
+      safeRelativePath(dep.plugin, `${label} "plugin"`);
+      for (const [from, to] of Object.entries(dep.renames ?? {})) {
+        safeRelativePath(from, `${label} rename`);
+        if (from === to) fail(`${label}: plugin skill "${from}" is renamed to itself`);
+      }
+    }
     const key = depKey(dep);
     if (keys.has(key)) fail(`${label}: duplicate dependency ${key}`);
     keys.add(key);
-    if (isRepoDep(dep)) continue; // its skill names are known only after resolving
+    if (isRepoDep(dep) || isPluginDep(dep)) continue; // its skill names are known only after resolving
     const name = publishedName(dep);
     const other = names.get(name);
     if (other) fail(`${label}: ${key} and ${other} both publish the name "${name}"; use "as" to rename one`);
@@ -153,10 +188,10 @@ export interface LockProblems {
 export function checkLock(config: Config, lock: Lock): LockProblems {
   const problems: LockProblems = { missing: [], stale: [], wrongType: [] };
   const wanted = new Set<string>();
-  const repos = config.external.filter(isRepoDep);
+  const collections = config.external.filter((dep) => isRepoDep(dep) || isPluginDep(dep));
   for (const dep of config.external) {
     const key = depKey(dep);
-    if (isRepoDep(dep)) {
+    if (isRepoDep(dep) || isPluginDep(dep)) {
       const covered = Object.keys(lock).filter((k) => coveredBy(dep, k));
       if (covered.length === 0) problems.missing.push(key);
       for (const k of covered) if (!("commit" in lock[k])) problems.wrongType.push(k);
@@ -165,10 +200,10 @@ export function checkLock(config: Config, lock: Lock): LockProblems {
     wanted.add(key);
     const entry = lock[key];
     if (!entry) problems.missing.push(key);
-    else if ("commit" in entry !== isGithubDep(dep)) problems.wrongType.push(key);
+    else if ("commit" in entry !== (isGithubDep(dep) || isPluginSkillDep(dep))) problems.wrongType.push(key);
   }
   for (const key of Object.keys(lock)) {
-    if (!wanted.has(key) && !repos.some((repo) => coveredBy(repo, key))) problems.stale.push(key);
+    if (!wanted.has(key) && !collections.some((item) => coveredBy(item, key))) problems.stale.push(key);
   }
   for (const list of Object.values(problems)) list.sort(compare);
   return problems;
@@ -176,9 +211,25 @@ export function checkLock(config: Config, lock: Lock): LockProblems {
 
 /** Replace each repository entry by one dependency per skill the lockfile resolved for it. */
 export function expandConfig(config: Config, lock: Lock): ExpandedConfig {
-  const explicit = new Set(config.external.filter((dep) => !isRepoDep(dep)).map(depKey));
+  const explicit = new Set(config.external.filter((dep) => !isRepoDep(dep) && !isPluginDep(dep)).map(depKey));
   const external: ConcreteDep[] = [];
   for (const dep of config.external) {
+    if (isPluginDep(dep)) {
+      for (const key of Object.keys(lock).sort(compare)) {
+        if (!coveredBy(dep, key) || explicit.has(key)) continue;
+        const skill = key.slice(dep.source.length + 1);
+        const renames = dep.renames ?? {};
+        external.push({
+          source: dep.source,
+          plugin: dep.plugin,
+          skill,
+          as: renames[skill] ?? skill,
+          renames,
+          ...(dep.ref ? { ref: dep.ref } : {}),
+        });
+      }
+      continue;
+    }
     if (!isRepoDep(dep)) {
       external.push(dep);
       continue;
