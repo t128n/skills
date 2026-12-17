@@ -222,6 +222,7 @@ Concept: [External skill](learn.md#external-skill).
       "ref": "main",
       "exclude": ["unwanted-skill"],
       "renames": {
+        "swarm": "pstack-swarm",
         "tdd": "pstack-tdd",
         "teach": "pstack-teach"
       }

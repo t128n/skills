@@ -99,6 +99,7 @@
       "source": "cursor/plugins",
       "plugin": "pstack",
       "renames": {
+        "swarm": "pstack-swarm",
         "tdd": "pstack-tdd",
         "teach": "pstack-teach"
       }

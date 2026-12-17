@@ -2,7 +2,7 @@
 
 pstack skills use Cursor names. In a harness that loads plain `AGENTS.md`, read this file once per session, then map each Cursor name in a skill with the tables below.
 
-`<pstack>` means the installed `poteto-mode` skill folder. `worker.md` lives at `<pstack>/worker.md`, playbooks at `<pstack>/playbooks/`, and sibling pstack skills at `<pstack>/../<name>/SKILL.md`. Upstream docs and agent prompts are linked at the pinned `cursor/plugins` GitHub commit. Two upstream names are published with a prefix to avoid collisions: `tdd` is `pstack-tdd` and `teach` is `pstack-teach`.
+`<pstack>` means the installed `poteto-mode` skill folder. `worker.md` lives at `<pstack>/worker.md`, playbooks at `<pstack>/playbooks/`, and sibling pstack skills at `<pstack>/../<name>/SKILL.md`. Upstream docs and agent prompts are linked at the pinned `cursor/plugins` GitHub commit. Three upstream names are published with a prefix to avoid collisions: `swarm` is `pstack-swarm`, `tdd` is `pstack-tdd` and `teach` is `pstack-teach`.
 
 If a Cursor field has no row, drop it and say so. Never pass a field or value the harness tool schema rejects.
 
@@ -13,7 +13,7 @@ If a Cursor field has no row, drop it and say so. Never pass a field or value th
 | `Task` | Use the harness subagent tool when the session offers one. If it has none, run the work in the main session and say so. |
 | `AskQuestion` | Ask a short plain-text question. If the session is unattended, make the reversible choice and record it. |
 | Open a todolist, or copy steps into the todolist tool | Use the harness todo tool if the session offers one. Otherwise keep the list in your reply and update it at each phase. |
-| Run another pstack skill (`/name` or "the **name** skill") | `Read` `<pstack>/../<name>/SKILL.md` and follow it. Use `pstack-tdd` for `/tdd` and `pstack-teach` for `/teach`. |
+| Run another pstack skill (`/name` or "the **name** skill") | `Read` `<pstack>/../<name>/SKILL.md` and follow it. Use `pstack-swarm` for `/swarm`, `pstack-tdd` for `/tdd` and `pstack-teach` for `/teach`. |
 | `Grep`, `Glob` | Use the harness search tools when offered, otherwise `rg` and `find`. |
 | A built-in PR tool | Use the forge command the step gives, such as `gh pr create`. That is not a skip, so write no line. |
 
