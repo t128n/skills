@@ -18,6 +18,9 @@ const TEXT_EXTENSIONS = new Set([
   ".json", ".yaml", ".yml", ".toml", ".csv", ".tsv", ".xml", ".css",
 ]);
 
+/** upload-pages-artifact excludes these directories everywhere, even with include-hidden-files. */
+const PAGES_EXCLUDED_SEGMENTS = new Set([".git", ".github"]);
+
 function extensionOf(path: string): string {
   const base = path.slice(path.lastIndexOf("/") + 1);
   const dot = base.lastIndexOf(".");
@@ -37,6 +40,7 @@ export function isScriptFile(file: Pick<SkillFile, "path" | "data" | "executable
 /** Exact UTF-8 text bytes safe to serve at /skill/<name>/<file>; scripts and binaries stay in artifacts. */
 export function isReadableTextFile(file: SkillFile): boolean {
   if (file.path === "SKILL.md") return true;
+  if (file.path.split("/").some((segment) => PAGES_EXCLUDED_SEGMENTS.has(segment))) return false;
   if (isScriptFile(file)) return false;
   if (!TEXT_EXTENSIONS.has(extensionOf(file.path))) return false;
   if (file.data.includes(0)) return false;
