@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { spawnSync } from "node:child_process";
+import { PLUGIN_PACKAGES } from "#lib/plugins.ts";
 import { readTarGz } from "#lib/archive.ts";
 import { build } from "#lib/build.ts";
 import { DISCOVERY_SCHEMA, type Paths } from "#lib/constants.ts";
@@ -70,6 +72,21 @@ describe("GitHub sources", () => {
     expect(await verifyDist(paths.dist)).toEqual([]);
     const first = readFileSync(join(paths.outDir, "index.json"));
     const archive = readFileSync(join(paths.outDir, "alpha.tar.gz"));
+    const pluginZips = PLUGIN_PACKAGES.map(([filename]) => readFileSync(join(paths.siteDir, filename)));
+    for (const [filename, manifest] of PLUGIN_PACKAGES) {
+      const inspected = spawnSync("python3", ["-c", `
+import json, sys, zipfile
+with zipfile.ZipFile(sys.argv[1]) as archive:
+    assert archive.testzip() is None
+    assert json.loads(archive.read(sys.argv[2]))["name"] == "t128n-skills"
+    assert sorted(archive.namelist()) == sorted([sys.argv[2], "skills/alpha/SKILL.md", "skills/alpha/references/guide.md", "skills/alpha/scripts/run.sh", "skills/solo/SKILL.md", "skills/own/SKILL.md", "skills/own/extra.md"])
+    assert archive.read("skills/alpha/references/guide.md") == b"guide\\n"
+    assert archive.read("skills/alpha/scripts/run.sh") == b"#!/bin/sh\\necho hi\\n"
+    assert archive.getinfo("skills/alpha/scripts/run.sh").external_attr >> 16 & 0o777 == 0o755
+`, join(paths.siteDir, filename), manifest], { encoding: "utf8" });
+      expect(inspected.stderr).toBe("");
+      expect(inspected.status).toBe(0);
+    }
 
     expect(entryOf(paths, "alpha").type).toBe("archive");
     expect(entryOf(paths, "alpha").description).toContain(`[source: https://github.com/o/r/tree/${sha}/skills/alpha]`);
@@ -82,6 +99,9 @@ describe("GitHub sources", () => {
     await build(paths, ctx);
     expect(readFileSync(join(paths.outDir, "index.json")).equals(first)).toBe(true);
     expect(readFileSync(join(paths.outDir, "alpha.tar.gz")).equals(archive)).toBe(true);
+    PLUGIN_PACKAGES.forEach(([filename], i) => {
+      expect(readFileSync(join(paths.siteDir, filename)).equals(pluginZips[i])).toBe(true);
+    });
   });
 
   test("build uses the locked commit and never writes the lock; update moves it", async () => {
@@ -198,6 +218,13 @@ describe("GitHub sources", () => {
     await build(paths, ctx);
     expect(entryOf(paths, "renamed").description).toBe("second");
     expect(entryOf(paths, "dup")).toBeUndefined();
+    const inspected = spawnSync("python3", ["-c", `
+import sys, zipfile
+with zipfile.ZipFile(sys.argv[1]) as archive:
+    assert b"name: renamed" in archive.read("skills/renamed/SKILL.md")
+`, join(paths.siteDir, PLUGIN_PACKAGES[0][0])], { encoding: "utf8" });
+    expect(inspected.stderr).toBe("");
+    expect(inspected.status).toBe(0);
   });
 
   test("an ambiguous skill name needs an explicit path", async () => {
@@ -450,6 +477,15 @@ describe("verify", () => {
 
   test("passes for a fresh build", async () => {
     expect(await verifyDist((await built()).dist)).toEqual([]);
+  });
+
+  test("detects missing and malformed web plugin packages", async () => {
+    const paths = await built();
+    rmSync(join(paths.siteDir, PLUGIN_PACKAGES[0][0]));
+    writeFileSync(join(paths.siteDir, PLUGIN_PACKAGES[1][0]), "invalid");
+    const problems = (await verifyDist(paths.dist)).join("\n");
+    expect(problems).toContain(`${PLUGIN_PACKAGES[0][0]} is missing`);
+    expect(problems).toContain(`${PLUGIN_PACKAGES[1][0]} is not a ZIP archive`);
   });
 
   test("detects missing stylesheets", async () => {

@@ -4,6 +4,7 @@ import { isGzip, readTarGz } from "#lib/archive.ts";
 import { parseIndex } from "#lib/config.ts";
 import { MAX_ARCHIVE_BYTES, SITE_PREFIX, WELL_KNOWN } from "#lib/constants.ts";
 import { parseFrontmatter } from "#lib/frontmatter.ts";
+import { PLUGIN_PACKAGES } from "#lib/plugins.ts";
 import { compare, safeRelativePath, sha256 } from "#lib/utils.ts";
 
 const ENTRY_KEYS = ["description", "digest", "name", "type", "url"];
@@ -79,6 +80,14 @@ export async function verifyDist(dist: string): Promise<string[]> {
   for (const page of ["index.html", "guide.html"]) {
     const file = join(siteDir, page);
     if (existsSync(file) && readFileSync(file, "utf8").includes("{{")) problems.push(`${page} has an unrendered template placeholder`);
+  }
+
+  for (const [filename] of PLUGIN_PACKAGES) {
+    const file = join(siteDir, filename);
+    if (!existsSync(file)) problems.push(`${filename} is missing`);
+    else if (!readFileSync(file).subarray(0, 4).equals(Buffer.from([0x50, 0x4b, 0x03, 0x04]))) {
+      problems.push(`${filename} is not a ZIP archive`);
+    }
   }
 
   const indexPath = join(outDir, "index.json");

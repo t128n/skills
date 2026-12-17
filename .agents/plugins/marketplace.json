@@ -1,0 +1,20 @@
+{
+  "name": "t128n",
+  "interface": {
+    "displayName": "t128n Skills"
+  },
+  "plugins": [
+    {
+      "name": "t128n-skills",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
