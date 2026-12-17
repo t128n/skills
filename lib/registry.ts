@@ -11,14 +11,25 @@ import { DISCOVERY_SCHEMA, NAME_RE } from "#lib/constants.ts";
 import { parseFrontmatter } from "#lib/frontmatter.ts";
 import { compare, fail, sha256 } from "#lib/utils.ts";
 
+/** Where a published skill came from. Shown in the catalog and on skill pages. */
+export interface SkillSource {
+  /** Human- and machine-readable provenance label. */
+  label: string;
+  /** Pinned upstream location when there is one. */
+  url?: string;
+}
+
+export const HOSTED_SOURCE: SkillSource = { label: "hosted here" };
+
 /** A skill ready to publish: the exact artifact bytes plus what the index says about it. */
 export interface Published {
   name: string;
   type: "skill-md" | "archive";
   description: string;
   bytes: Buffer;
-  /** The files inside the artifact. Used for update summaries. */
+  /** The files inside the artifact. Used for update summaries and raw text pages. */
   files: SkillFile[];
+  source: SkillSource;
 }
 
 export function descriptionWithSource(description: string, sourceUrl: string): string {
@@ -39,6 +50,8 @@ export interface PackOptions {
   sourceUrl?: string;
   /** Name in the SKILL.md frontmatter. Defaults to `name`. */
   skill?: string;
+  /** Provenance shown in the catalog and on skill pages. */
+  source?: SkillSource;
 }
 
 function requireSkillMd(files: SkillFile[], label: string): SkillFile {
@@ -63,15 +76,17 @@ export async function packSkill(files: SkillFile[], options: PackOptions, label:
   const fm = parseFrontmatter(skillMd.data.toString("utf8"), `${label}/SKILL.md`);
   checkName(label, fm.name, options.skill ?? options.name);
 
+  const source = options.source ?? HOSTED_SOURCE;
   if (files.length === 1) {
-    return { name: options.name, type: "skill-md", description: fm.description, bytes: skillMd.data, files };
+    return { name: options.name, type: "skill-md", description: fm.description, bytes: skillMd.data, files, source };
   }
   const description = options.sourceUrl ? descriptionWithSource(fm.description, options.sourceUrl) : fm.description;
-  return { name: options.name, type: "archive", description, bytes: await packTarGz(files), files };
+  return { name: options.name, type: "archive", description, bytes: await packTarGz(files), files, source };
 }
 
 /** Inspect approved artifact bytes (a vendored file) and turn them into a Published skill. */
 export async function publishBytes(bytes: Buffer, options: PackOptions, label: string): Promise<Published> {
+  const source = options.source ?? HOSTED_SOURCE;
   if (!isGzip(bytes)) {
     const fm = parseFrontmatter(bytes.toString("utf8"), label);
     checkName(label, fm.name, options.skill ?? options.name);
@@ -81,13 +96,14 @@ export async function publishBytes(bytes: Buffer, options: PackOptions, label: s
       description: fm.description,
       bytes,
       files: [{ path: "SKILL.md", data: bytes, executable: false }],
+      source,
     };
   }
   const files = await readTarGz(bytes, label);
   const fm = parseFrontmatter(requireSkillMd(files, label).data.toString("utf8"), `${label}/SKILL.md`);
   checkName(label, fm.name, options.skill ?? options.name);
   const description = options.sourceUrl ? descriptionWithSource(fm.description, options.sourceUrl) : fm.description;
-  return { name: options.name, type: "archive", description, bytes, files };
+  return { name: options.name, type: "archive", description, bytes, files, source };
 }
 
 export function artifactPath(skill: Pick<Published, "name" | "type">): string {
@@ -97,7 +113,7 @@ export function artifactPath(skill: Pick<Published, "name" | "type">): string {
 export class SkillRegistry {
   private readonly skills = new Map<string, Published>();
 
-  add(skill: Published, how: string): void {
+  add(skill: Published, how: string = skill.source.label): void {
     if (this.skills.has(skill.name)) fail(`duplicate skill name "${skill.name}" (${how})`);
     this.skills.set(skill.name, skill);
     console.log(`  ✓ ${skill.name} (${skill.type}, ${how})`);
@@ -123,6 +139,11 @@ export class SkillRegistry {
     return parseIndex(index, "generated index");
   }
 
+  /** Deterministic discovery index bytes, shared with the marketplace version. */
+  toIndexJson(): string {
+    return JSON.stringify(this.toIndex(), null, 2) + "\n";
+  }
+
   /** Write artifacts and `index.json` below `outDir`. */
   write(outDir: string): void {
     const put = (path: string, data: string | Uint8Array): void => {
@@ -131,6 +152,6 @@ export class SkillRegistry {
       writeFileSync(full, data);
     };
     for (const skill of this.all()) put(artifactPath(skill), skill.bytes);
-    put("index.json", JSON.stringify(this.toIndex(), null, 2) + "\n");
+    put("index.json", this.toIndexJson());
   }
 }

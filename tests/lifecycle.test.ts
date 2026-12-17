@@ -72,8 +72,8 @@ describe("GitHub sources", () => {
     expect(await verifyDist(paths.dist)).toEqual([]);
     const first = readFileSync(join(paths.outDir, "index.json"));
     const archive = readFileSync(join(paths.outDir, "alpha.tar.gz"));
-    const pluginZips = PLUGIN_PACKAGES.map(([filename]) => readFileSync(join(paths.siteDir, filename)));
-    for (const [filename, manifest] of PLUGIN_PACKAGES) {
+    const pluginZips = PLUGIN_PACKAGES.map((pkg) => readFileSync(join(paths.siteDir, pkg.filename)));
+    for (const pkg of PLUGIN_PACKAGES) {
       const inspected = spawnSync("python3", ["-c", `
 import json, sys, zipfile
 with zipfile.ZipFile(sys.argv[1]) as archive:
@@ -83,7 +83,7 @@ with zipfile.ZipFile(sys.argv[1]) as archive:
     assert archive.read("skills/alpha/references/guide.md") == b"guide\\n"
     assert archive.read("skills/alpha/scripts/run.sh") == b"#!/bin/sh\\necho hi\\n"
     assert archive.getinfo("skills/alpha/scripts/run.sh").external_attr >> 16 & 0o777 == 0o755
-`, join(paths.siteDir, filename), manifest], { encoding: "utf8" });
+`, join(paths.siteDir, pkg.filename), pkg.manifestPath], { encoding: "utf8" });
       expect(inspected.stderr).toBe("");
       expect(inspected.status).toBe(0);
     }
@@ -99,8 +99,8 @@ with zipfile.ZipFile(sys.argv[1]) as archive:
     await build(paths, ctx);
     expect(readFileSync(join(paths.outDir, "index.json")).equals(first)).toBe(true);
     expect(readFileSync(join(paths.outDir, "alpha.tar.gz")).equals(archive)).toBe(true);
-    PLUGIN_PACKAGES.forEach(([filename], i) => {
-      expect(readFileSync(join(paths.siteDir, filename)).equals(pluginZips[i])).toBe(true);
+    PLUGIN_PACKAGES.forEach((pkg, i) => {
+      expect(readFileSync(join(paths.siteDir, pkg.filename)).equals(pluginZips[i])).toBe(true);
     });
   });
 
@@ -222,7 +222,7 @@ with zipfile.ZipFile(sys.argv[1]) as archive:
 import sys, zipfile
 with zipfile.ZipFile(sys.argv[1]) as archive:
     assert b"name: renamed" in archive.read("skills/renamed/SKILL.md")
-`, join(paths.siteDir, PLUGIN_PACKAGES[0][0])], { encoding: "utf8" });
+`, join(paths.siteDir, PLUGIN_PACKAGES[0].filename)], { encoding: "utf8" });
     expect(inspected.stderr).toBe("");
     expect(inspected.status).toBe(0);
   });
@@ -481,11 +481,11 @@ describe("verify", () => {
 
   test("detects missing and malformed web plugin packages", async () => {
     const paths = await built();
-    rmSync(join(paths.siteDir, PLUGIN_PACKAGES[0][0]));
-    writeFileSync(join(paths.siteDir, PLUGIN_PACKAGES[1][0]), "invalid");
+    rmSync(join(paths.siteDir, PLUGIN_PACKAGES[0].filename));
+    writeFileSync(join(paths.siteDir, PLUGIN_PACKAGES[1].filename), "invalid");
     const problems = (await verifyDist(paths.dist)).join("\n");
-    expect(problems).toContain(`${PLUGIN_PACKAGES[0][0]} is missing`);
-    expect(problems).toContain(`${PLUGIN_PACKAGES[1][0]} is not a ZIP archive`);
+    expect(problems).toContain(`${PLUGIN_PACKAGES[0].filename} is missing`);
+    expect(problems).toContain(`${PLUGIN_PACKAGES[1].filename} differs from the current package`);
   });
 
   test("detects missing stylesheets", async () => {
@@ -523,14 +523,24 @@ describe("verify", () => {
 
   test("verifyDeployed checks status, content types and digests over HTTP", async () => {
     const paths = await built();
-    const types: Record<string, string> = { ".json": "application/json", ".md": "text/markdown", ".gz": "application/gzip" };
+    const types: Record<string, string> = {
+      ".json": "application/json",
+      ".md": "text/markdown",
+      ".txt": "text/plain",
+      ".html": "text/html",
+      ".css": "text/css",
+      ".xml": "application/xml",
+      ".zip": "application/zip",
+      ".gz": "application/gzip",
+    };
     let tamper = false;
     const server = Bun.serve({
       port: 0,
       fetch(req) {
-        const path = decodeURIComponent(new URL(req.url).pathname);
+        let path = decodeURIComponent(new URL(req.url).pathname);
+        if (path.endsWith("/")) path += "index.html";
         const file = join(paths.dist, path);
-        if (path.includes("..") || !existsSync(file) || path.endsWith("/")) return new Response("nf", { status: 404 });
+        if (path.includes("..") || !existsSync(file)) return new Response("nf", { status: 404 });
         const ext = path.slice(path.lastIndexOf("."));
         let body: Buffer = readFileSync(file);
         if (tamper && path.endsWith("multi.tar.gz")) body = Buffer.concat([body, Buffer.from("x")]);

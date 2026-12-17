@@ -20,7 +20,9 @@
   },
   "dependencies": {
     "@11ty/gray-matter": "^3.0.0",
+    "@astrojs/markdown-satteri": "0.5.0",
     "ajv": "^8.20.0",
+    "astro": "7.5.2",
     "modern-tar": "^0.8.6"
   },
   "devDependencies": {

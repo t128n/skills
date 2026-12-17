@@ -3,11 +3,12 @@
   "owner": {
     "name": "t128n"
   },
+  "description": "Agent skill collection",
   "plugins": [
     {
       "name": "t128n-skills",
       "source": "./",
-      "description": "Agent skill collection (own skills only)"
+      "description": "Agent skill collection"
     }
   ]
 }

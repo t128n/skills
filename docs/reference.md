@@ -43,7 +43,7 @@ Concept: [Build and resolve](learn.md#build-and-resolve).
 bun lib/index.ts verify [--base-url <url>]
 ```
 
-Checks `dist/` (or a deployed site when `--base-url` is passed) for `.nojekyll`, stylesheets, valid `index.json`, sorted unique skill names, valid frontmatter, and matching SHA-256 digests. Exits with `1` if any check fails.
+Checks `dist/` (or a deployed site when `--base-url` is passed) for `.nojekyll`, stylesheets, pages, `catalog.json`, raw text files, the `/guide.html` redirect, valid `index.json`, sorted unique skill names, valid frontmatter, matching SHA-256 digests, plugin archive integrity, manifest schemas and synchronized marketplace versions. Exits with `1` if any check fails.
 
 Concept: [Skill pack and discovery index](learn.md#skill-pack-and-discovery-index).
 
@@ -65,7 +65,7 @@ Concept: [Build and resolve](learn.md#build-and-resolve).
 bun lib/index.ts verify --base-url https://t128n.github.io/skills/
 ```
 
-Optional URL for `verify`. Verifies a deployed HTTPS site (GET, HEAD, content types, redirects, and digests) instead of local `dist/`.
+Optional URL for `verify`. Verifies a deployed HTTPS site (GET, HEAD, content types, redirects, pages, catalog, raw files, marketplace manifests, archives, and digests) instead of local `dist/`.
 
 Concept: [Skill pack and discovery index](learn.md#skill-pack-and-discovery-index).
 

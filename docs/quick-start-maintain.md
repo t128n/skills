@@ -1,8 +1,8 @@
 # Quick start: Maintain the pack
 
-Set up the repository locally, resolve pinned dependencies, build `dist/`, and verify the generated [skill pack](learn.md#skill-pack-and-discovery-index).
+Set up the repository locally, resolve pinned dependencies, build `dist/` with the Astro pipeline, and verify the generated [skill pack](learn.md#skill-pack-and-discovery-index).
 
-Python 3 must be available as `python3` to generate the web plugin ZIPs.
+Python 3 must be available as `python3` to generate and verify the web plugin archives.
 
 ## Steps
 
@@ -24,7 +24,7 @@ Python 3 must be available as `python3` to generate the web plugin ZIPs.
    bun run build
    ```
 
-4. Verify the generated [discovery index](learn.md#skill-pack-and-discovery-index) and [artifacts](learn.md#skill-pack-and-discovery-index) using [`skills:verify`](reference.md#skillsverify):
+4. Check the generated [discovery index](learn.md#skill-pack-and-discovery-index), catalog, pages, raw text files, plugin archives and marketplace manifest using [`skills:verify`](reference.md#skillsverify):
 
    ```sh
    bun run skills:verify
@@ -32,6 +32,6 @@ Python 3 must be available as `python3` to generate the web plugin ZIPs.
 
 ## Result
 
-`dist/.well-known/agent-skills/index.json` and all skill artifacts are built and verified locally. `dist/t128n-skills-chatgpt.zip` and `dist/t128n-skills-claude.zip` contain the same resolved skills in plugin format.
+`dist/` contains the static Astro site (`/`), quickstart, catalog, canonical skill pages, raw text files, `catalog.json`, the `.well-known/agent-skills` discovery index and artifacts, the hosted `marketplace.json`, content-addressed plugin archives/manifests under `plugins/t128n-skills/`, and the stable plugin ZIP URLs.
 
-Update the matching `version` fields in `plugin.json` and `.claude-plugin/plugin.json` when releasing a new plugin version. Public directory updates still require resubmission.
+The plugin `version` in the published `plugin.json`, `.claude-plugin/plugin.json` and `marketplace.json` is derived automatically from the locked content digest. Identical locked inputs produce byte-identical archives and manifests; do not edit version fields by hand.

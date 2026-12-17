@@ -18,7 +18,8 @@ import type { Context } from "#lib/context.ts";
 import { hasVendored, pruneVendored, readVendored, writeFileAtomic, writeVendored } from "#lib/filesystem.ts";
 import { digestHex, diffLocks, serializeLock, type LockChange } from "#lib/lock.ts";
 import { type Published } from "#lib/registry.ts";
-import { assemble, stageAndVerify } from "#lib/build.ts";
+import { stageAndVerify } from "#lib/build.ts";
+import { isScriptFile } from "#lib/catalog.ts";
 import { buildGithubSkill, listGithubSkills, resolveGithubCommit } from "#lib/sources/github.ts";
 import { fetchSiteArtifact, publishSiteSkill } from "#lib/sources/site.ts";
 import { fail, sha256 } from "#lib/utils.ts";
@@ -92,11 +93,15 @@ export async function updateLock(paths: Paths, ctx: Context, mode: Mode): Promis
 
   const readVendor = (digest: string): Buffer => pending.get(digest) ?? readVendored(paths.vendor, digest);
   const expanded = expandConfig(config, next);
-  const registry = await assemble(paths, expanded, next, ctx, readVendor);
-  await stageAndVerify(ctx.tmp.create("skills-candidate-"), registry);
+  // The Astro integration loads the candidate registry once; the summary reuses it.
+  const loaded = await stageAndVerify(ctx.tmp.create("skills-candidate-"), paths, ctx, {
+    config,
+    lock: next,
+    readVendor,
+  });
 
   // Needs the old vendored bytes, so it must run before pruning.
-  const summary = await summarize(paths, expanded, before, next, registry.all(), ctx);
+  const summary = await summarize(paths, expanded, before, next, loaded.registry.all(), ctx);
 
   const referenced = new Set<string>();
   for (const entry of Object.values(next)) {
@@ -113,11 +118,6 @@ export async function updateLock(paths: Paths, ctx: Context, mode: Mode): Promis
   return summary;
 }
 
-/** Files that run code or may run code when an agent follows the skill. */
-function isScript(file: Published["files"][number]): boolean {
-  return file.executable || /(^|\/)scripts\//.test(file.path) || file.data.subarray(0, 2).toString() === "#!";
-}
-
 function describeFileChanges(before: Published | undefined, after: Published | undefined): string[] {
   const hashes = (skill?: Published) => new Map((skill?.files ?? []).map((f) => [f.path, f] as const));
   const old = hashes(before);
@@ -126,7 +126,7 @@ function describeFileChanges(before: Published | undefined, after: Published | u
   for (const [path, file] of now) {
     const prev = old.get(path);
     const changed = !prev ? "added" : sha256(prev.data) !== sha256(file.data) || prev.executable !== file.executable ? "modified" : undefined;
-    if (changed) lines.push(`- ${changed} \`${path}\`${isScript(file) ? " **(script or executable)**" : ""}`);
+    if (changed) lines.push(`- ${changed} \`${path}\`${isScriptFile(file) ? " **(script or executable)**" : ""}`);
   }
   for (const path of old.keys()) if (!now.has(path)) lines.push(`- removed \`${path}\``);
   return lines;
