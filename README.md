@@ -5,6 +5,7 @@ Agent skill collection publishing an Agent Skills Discovery v0.2.0 directory and
 ## Documentation
 
 - [Quick start: Install skills](docs/quick-start-install.md)
+- [Global engineering instructions](instructions/global.md)
 - [Quick start: Maintain the pack](docs/quick-start-maintain.md)
 - [Learn](docs/learn.md)
 - [Guides](docs/guides.md)
