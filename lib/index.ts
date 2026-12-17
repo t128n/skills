@@ -6,9 +6,9 @@
 //   update   Re-resolve every dependency and rewrite the lockfile (review the diff).
 //   verify   Check dist/, or a deployed site with --base-url.
 
+import { existsSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { build } from "#lib/build.ts";
-import { existsSync } from "node:fs";
 import { pathsFor } from "#lib/constants.ts";
 import { createContext } from "#lib/context.ts";
 import { publishSummary, updateLock } from "#lib/update.ts";

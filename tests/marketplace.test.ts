@@ -142,6 +142,18 @@ describe("hosted marketplace and plugin archives", () => {
     expect(existsSync(join(paths.siteDir, PLUGIN_STABLE_DIR, before.plugins[0].source.sha256))).toBe(false);
   });
 
+  test("verify rejects a marketplace sha256 that does not match the archive bytes", async () => {
+    const { paths } = makeProject({ skills });
+    await build(paths, httpContext());
+    const marketplacePath = join(paths.siteDir, MARKETPLACE_FILE);
+    const marketplace = readJson(marketplacePath);
+    marketplace.plugins[0].source.sha256 = "0".repeat(64);
+    writeFileSync(marketplacePath, JSON.stringify(marketplace, null, 2));
+    const problems = (await verifyDist(paths.dist)).join("\n");
+    expect(problems).toContain("archive URL digest differs from sha256");
+    expect(problems).toContain("sha256 does not match the published Claude archive");
+  });
+
   test("verify detects manifest schema errors, version drift and archive digest mismatches", async () => {
     const { paths } = makeProject({ skills });
     await build(paths, httpContext());

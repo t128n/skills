@@ -146,11 +146,16 @@ function resolveSitePath(url: string, label: string, problems: string[]): string
     problems.push(`${label}: URL ${JSON.stringify(url)} leaves ${PUBLIC_URL}`);
     return undefined;
   }
-  return parsed.pathname
-    .slice(base.pathname.length)
-    .split("/")
-    .map((segment) => decodeURIComponent(segment))
-    .join("/");
+  try {
+    return parsed.pathname
+      .slice(base.pathname.length)
+      .split("/")
+      .map((segment) => decodeURIComponent(segment))
+      .join("/");
+  } catch (err) {
+    problems.push(`${label}: invalid URL encoding (${(err as Error).message})`);
+    return undefined;
+  }
 }
 
 function listFiles(root: string, rel = ""): string[] {
@@ -517,6 +522,17 @@ export async function verifyDist(dist: string): Promise<string[]> {
     const rawCatalog = readJsonFile(join(siteDir, "catalog.json"), "catalog.json", problems);
     verifyCatalogDist(siteDir, rawCatalog, entries, artifacts, problems);
   }
+  const sitemapPath = join(siteDir, "sitemap.xml");
+  if (existsSync(sitemapPath)) {
+    const xml = readFileSync(sitemapPath, "utf8");
+    if (!xml.includes(`<loc>${PUBLIC_URL}</loc>`)) problems.push("sitemap.xml lacks the canonical root URL");
+    for (const entry of entries) {
+      if (!xml.includes(`<loc>${siteUrl(skillPagePath(entry.name))}</loc>`)) {
+        problems.push(`sitemap.xml lacks ${entry.name}`);
+        break;
+      }
+    }
+  }
   verifyPluginsDist(siteDir, indexBytes, entries, artifacts, problems);
   return problems;
 }
@@ -713,7 +729,13 @@ export async function verifyDeployed(baseUrl: string): Promise<string[]> {
           if (!url) continue;
           const bytes = await get(url, rawUrl.endsWith("/SKILL.md") ? "skill-md" : "text");
           if (!bytes || !artifact) continue;
-          const rel = decodeURIComponent(url.pathname.slice(base.pathname.length));
+          let rel: string;
+          try {
+            rel = decodeURIComponent(url.pathname.slice(base.pathname.length));
+          } catch (err) {
+            problems.push(`catalog.json: ${item.name} file URL has invalid encoding (${(err as Error).message})`);
+            continue;
+          }
           const prefix = `skill/${item.name}/`;
           if (!rel.startsWith(prefix)) {
             problems.push(`catalog.json: ${item.name} file URL leaves the skill directory: ${rawUrl}`);
