@@ -92,5 +92,15 @@ export async function fetchSiteArtifact(dep: SiteDep, ctx: Context): Promise<Sit
 /** Package approved (vendored) bytes. Never touches the network. */
 export function publishSiteSkill(dep: SiteDep, bytes: Buffer): Promise<Published> {
   const site = normalizeSite(dep.site);
-  return publishBytes(bytes, { name: publishedName(dep), skill: dep.skill, sourceUrl: site }, `${site}#${dep.skill}`);
+  const digest = sha256(bytes);
+  return publishBytes(
+    bytes,
+    {
+      name: publishedName(dep),
+      skill: dep.skill,
+      sourceUrl: site,
+      source: { label: `vendored ${site}@${digest}`, url: site },
+    },
+    `${site}#${dep.skill}`,
+  );
 }

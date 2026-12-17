@@ -9,6 +9,8 @@ export const DIGEST_RE = /^sha256:[a-f0-9]{64}$/;
 /** Site path below `dist/`. The Pages site is `https://t128n.github.io/skills/`, so `dist/` is the root. */
 export const SITE_PREFIX = "";
 export const PUBLIC_URL = "https://t128n.github.io/skills/";
+/** URL path prefix of the deployed GitHub Pages project site. */
+export const BASE_PATH = new URL(PUBLIC_URL).pathname;
 export const WELL_KNOWN = ".well-known/agent-skills";
 
 /** Archive limits shared with the `skills` CLI (50 MB unpacked, 1000 files). */

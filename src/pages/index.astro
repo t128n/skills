@@ -1,0 +1,38 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "virtual:t128n-skills";
+
+const base = site.basePath;
+---
+
+<BaseLayout title="@t128n/skills" description="Agent Skills Discovery v0.2.0 directory, browsable skill collection and hosted marketplace." canonical={site.publicUrl}>
+    <h1>skills</h1>
+    <p>
+        <code>@t128n/skills</code> curated skill pack. Install with
+        <code>npx skills add {site.publicUrl} -g</code>. See the
+        <a href={`${base}quickstart/`}>quickstart</a> for platform instructions and the
+        <a href={`${base}catalog/`}>catalog</a> for every skill.
+    </p>
+    <p>
+        {site.skills.length} skills · <a href={site.catalogUrl}>catalog.json</a> ·
+        <a href={site.marketplaceUrl}>marketplace.json</a> ·
+        <a href={site.indexUrl}>discovery index</a> ·
+        <a href={`${base}sitemap.xml`}>sitemap</a>
+    </p>
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">Skill</th>
+                <th scope="col">Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            {site.skills.map((skill) => (
+                <tr>
+                    <th scope="row"><a href={`${base}skill/${skill.name}/`}><code>{skill.name}</code></a></th>
+                    <td>{skill.description}</td>
+                </tr>
+            ))}
+        </tbody>
+    </table>
+</BaseLayout>

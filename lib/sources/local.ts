@@ -14,7 +14,7 @@ export async function buildLocalSkills(skillsDir: string): Promise<Published[]> 
     const dir = join(skillsDir, name);
     if (!lstatSync(dir).isDirectory() || !existsSync(join(dir, "SKILL.md"))) continue;
     if (!NAME_RE.test(name) || name.length > 64) fail(`skills/${name}: directory name is not a valid skill name`);
-    skills.push(await packSkill(readSkillFiles(dir), { name }, `skills/${name}`));
+    skills.push(await packSkill(readSkillFiles(dir), { name, source: { label: "hosted here" } }, `skills/${name}`));
   }
   return skills;
 }

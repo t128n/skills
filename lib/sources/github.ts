@@ -30,9 +30,15 @@ export async function buildGithubSkill(dep: GithubDep, commit: string, ctx: Cont
     ...file,
     executable: modes.get(file.path) === "100755",
   }));
+  const url = githubSourceUrl(dep.source, commit, relDir);
   return packSkill(
     files,
-    { name: publishedName(dep), skill: dep.skill, sourceUrl: githubSourceUrl(dep.source, commit, relDir) },
+    {
+      name: publishedName(dep),
+      skill: dep.skill,
+      sourceUrl: url,
+      source: { label: `GitHub ${dep.source}@${commit}`, url: `https://github.com/${dep.source}/tree/${commit}` },
+    },
     `${dep.source}#${dep.skill}`,
   );
 }

@@ -86,7 +86,7 @@ With inputs pinned, the pack can be assembled into a [skill pack and discovery i
 
 Publishing raw Markdown files on GitHub forces clients to guess URLs and trust unverified downloads.
 
-A **skill pack** is the combined set of [own skills](#own-skill) and [external skills](#external-skill) built into `dist/`. Alongside `index.html`, the build writes a **discovery index** at `.well-known/agent-skills/index.json` conforming to Agent Skills Discovery v0.2.0. Each entry points to an **artifact** (`SKILL.md` for single-file skills, or `<name>.tar.gz` for multi-file skills) and includes its SHA-256 digest.
+A **skill pack** is the combined set of [own skills](#own-skill) and [external skills](#external-skill) built into `dist/`. The staged Astro build writes the browsable site at `/` and `/catalog/`, the **catalog** at `/catalog.json`, canonical skill pages at `/skill/<name>/`, raw text files under them, and a **discovery index** at `.well-known/agent-skills/index.json` conforming to Agent Skills Discovery v0.2.0. Each discovery entry points to an **artifact** (`SKILL.md` for single-file skills, or `<name>.tar.gz` for multi-file skills) and includes its SHA-256 digest.
 
 <details>
 <summary>Aside: Deterministic archives</summary>
@@ -94,6 +94,8 @@ A **skill pack** is the combined set of [own skills](#own-skill) and [external s
 Multi-file skills are packed as deterministic ustar `.tar.gz` archives with normalized gzip headers and sorted paths. Re-running the build produces byte-identical output.
 
 </details>
+
+The build also emits a hosted Claude marketplace manifest at `/marketplace.json` and content-addressed plugin archives and manifests under `/plugins/t128n-skills/`, all from the same resolved registry. Plugin versions derive from the locked content digest, so identical inputs stay reproducible and any content change updates the version and archive digest together.
 
 This separation of pinned inputs and static output is managed by [build and resolve](#build-and-resolve).
 
@@ -105,5 +107,11 @@ Running a single command that both fetches new upstream versions and builds the 
 
 - [`resolve`](reference.md#resolve) (via [`skills:resolve`](reference.md#skillsresolve)) adds missing entries to `skills.lock.json` and drops removed ones, while keeping existing pins unchanged.
 - [`update`](reference.md#update) (via [`skills:update`](reference.md#skillsupdate)) re-resolves every external dependency to its latest version.
-- [`build`](reference.md#build) reads only `skills/`, `skills.config.json`, `skills.lock.json`, and `vendor/sha256/` to write `dist/`. It never modifies the lockfile.
-- [`verify`](reference.md#verify) (via [`skills:verify`](reference.md#skillsverify)) checks `dist/` (or a deployed URL with [`--base-url`](reference.md#--base-url)) for valid structure, digests, and index metadata.
+- [`build`](reference.md#build) reads only `skills/`, `skills.config.json`, `skills.lock.json`, and `vendor/sha256/` to run one staged Astro build and atomically replace `dist/`. It never modifies the lockfile.
+- [`verify`](reference.md#verify) (via [`skills:verify`](reference.md#skillsverify)) checks `dist/` (or a deployed URL with [`--base-url`](reference.md#--base-url)) for valid pages, catalog, raw text files, redirects, digests, index metadata, plugin archives and marketplace manifests.
+
+## Published site
+
+The public site under `https://t128n.github.io/skills/` includes `/` (browsable collection), `/quickstart/` (platform installation guide), `/catalog/` (crawlable skill index), `/catalog.json` (machine-readable entries with `name`, `description`, `pageUrl`, `skillMdUrl`, `artifactUrl`, `digest`, `source` and readable `files` URLs), `/skill/<name>/` (rendered Markdown with digest and source), raw text files at `/skill/<name>/<file>`, `/guide.html` (static redirect to `/catalog/`), and the hosted marketplace and plugin paths. Scripts and binaries are published only inside downloadable artifacts and plugin archives.
+
+Two user-invoked own skills help chat agents bootstrap and refresh the pack from the catalog: `setup-t128n-skills` chooses a subset and creates Copilot personal skills or falls back to terminal install or manual upload, while `update-t128n-skills` re-fetches confirmed installed skills and stores no state files.

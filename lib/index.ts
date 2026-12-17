@@ -6,13 +6,11 @@
 //   update   Re-resolve every dependency and rewrite the lockfile (review the diff).
 //   verify   Check dist/, or a deployed site with --base-url.
 
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { build } from "#lib/build.ts";
 import { pathsFor } from "#lib/constants.ts";
 import { createContext } from "#lib/context.ts";
-import { missingGuideEntries } from "#lib/guide.ts";
 import { publishSummary, updateLock } from "#lib/update.ts";
 import { verifyDeployed, verifyDist } from "#lib/verify.ts";
 
@@ -61,13 +59,6 @@ export async function main(argv: string[]): Promise<number> {
         problems = [`${paths.dist} does not exist. Run \`bun run build\` first.`];
       } else {
         problems = await verifyDist(paths.dist);
-        if (existsSync(join(paths.outDir, "index.json"))) {
-          const index = JSON.parse(readFileSync(join(paths.outDir, "index.json"), "utf8")) as {
-            skills: Array<{ name: string }>;
-          };
-          const missing = missingGuideEntries(index.skills.map((skill) => skill.name));
-          if (missing.length > 0) problems.push(`guide has no entry for: ${missing.join(", ")} (lib/guide.ts)`);
-        }
       }
       if (problems.length > 0) {
         console.error(`verify failed:\n${problems.map((p) => `  - ${p}`).join("\n")}`);

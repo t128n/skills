@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "catalog.json",
+  "description": "Machine-readable skill catalog published at /catalog.json.",
+  "type": "object",
+  "properties": {
+    "skills": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/entry" }
+    }
+  },
+  "required": ["skills"],
+  "additionalProperties": false,
+  "$defs": {
+    "siteUrl": {
+      "type": "string",
+      "pattern": "^https://t128n\\.github\\.io/skills/"
+    },
+    "entry": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1024 },
+        "pageUrl": { "$ref": "#/$defs/siteUrl" },
+        "skillMdUrl": { "$ref": "#/$defs/siteUrl" },
+        "artifactUrl": { "$ref": "#/$defs/siteUrl" },
+        "digest": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+        "source": { "type": "string", "minLength": 1 },
+        "files": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/siteUrl" },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": ["name", "description", "pageUrl", "skillMdUrl", "artifactUrl", "digest", "source", "files"],
+      "additionalProperties": false
+    }
+  }
+}

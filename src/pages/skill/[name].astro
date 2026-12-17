@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { site } from "virtual:t128n-skills";
+
+export function getStaticPaths() {
+  return site.skills.map((skill) => ({ params: { name: skill.name }, props: { skill } }));
+}
+
+const { skill } = Astro.props;
+const base = site.basePath;
+---
+
+<BaseLayout title={`${skill.name} · @t128n/skills`} description={skill.description} canonical={skill.canonicalUrl}>
+    <article>
+        <h1><code>{skill.name}</code></h1>
+        <p>{skill.description}</p>
+        <dl class="skill-meta">
+            <dt>Digest</dt>
+            <dd><code>{skill.digest}</code></dd>
+            <dt>Source</dt>
+            <dd>{skill.sourceUrl ? <a href={skill.sourceUrl}>{skill.source}</a> : skill.source}</dd>
+            <dt>Canonical URL</dt>
+            <dd><a href={skill.canonicalUrl}>{skill.canonicalUrl}</a></dd>
+            <dt>Artifact</dt>
+            <dd><a href={`${base}.well-known/agent-skills/${skill.artifactPath}`}>{skill.artifactPath}</a></dd>
+            <dt>Raw files</dt>
+            <dd>
+                <ul class="file-list">
+                    {skill.files.map((file) => (
+                        <li><a href={`${base}skill/${skill.name}/${file.path}`}><code>{file.path}</code></a></li>
+                    ))}
+                </ul>
+            </dd>
+        </dl>
+        <details class="all-skills">
+            <summary>All skills ({site.skills.length})</summary>
+            <ul>
+                {site.skills.map((entry) => (
+                    <li><a href={`${base}skill/${entry.name}/`}><code>{entry.name}</code></a></li>
+                ))}
+            </ul>
+        </details>
+        <div class="skill-content" set:html={skill.markdownHtml} />
+    </article>
+</BaseLayout>
