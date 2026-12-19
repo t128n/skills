@@ -68,11 +68,9 @@ Use the published [skill pack](learn.md#skill-pack-and-discovery-index) from a t
 
 1. In a terminal agent, install selected skills with `npx skills add https://t128n.github.io/skills/ -g` and choose the subset.
 
-2. In Microsoft 365 Copilot, create a personal skill from the published `skills/setup-t128n-skills/SKILL.md` file, then invoke `/setup-t128n-skills`. It lists the catalog and creates only the selected skills from the raw `SKILL.md` and supporting text files. Use `/update-t128n-skills` to refresh visible installed t128n skills after confirmation.
+2. In Microsoft 365 Copilot or a chat client without a terminal, copy the files from `/skill/<name>/` in the [catalog](https://t128n.github.io/skills/catalog/) and create personal skills manually, preserving relative paths.
 
-3. For a chat client without personal-skill creation or a terminal, copy the files from `/skill/<name>/` in the [catalog](https://t128n.github.io/skills/catalog/) and upload them manually, preserving relative paths.
-
-4. Verify the hosted output locally with [`verify`](reference.md#verify) or against the deployment with [`--base-url`](reference.md#--base-url).
+3. Verify the hosted output locally with [`verify`](reference.md#verify) or against the deployment with [`--base-url`](reference.md#--base-url).
 
 ## Update locked skills
 

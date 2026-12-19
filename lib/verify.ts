@@ -203,8 +203,6 @@ function verifySkillPages(
     const html = readFileSync(quickstart, "utf8");
     if (html.includes("{{")) problems.push("quickstart/index.html has an unrendered template placeholder");
     if (!html.includes(`npx skills add ${PUBLIC_URL}`)) problems.push("quickstart/index.html lacks the terminal install command");
-    if (!html.includes("setup-t128n-skills")) problems.push("quickstart/index.html lacks the setup skill path");
-    if (!html.includes("update-t128n-skills")) problems.push("quickstart/index.html lacks the update skill path");
   }
 
   for (const item of catalog) {

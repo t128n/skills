@@ -16,10 +16,9 @@ Install the published [skill pack](learn.md#skill-pack-and-discovery-index) into
 
 ### Microsoft 365 Copilot
 
-1. Create a personal skill in Copilot from the published [setup-t128n-skills](https://t128n.github.io/skills/skill/setup-t128n-skills/SKILL.md) file, including its supporting files if the client asks for them.
-2. Invoke `/setup-t128n-skills`. It fetches `https://t128n.github.io/skills/catalog.json`, shows every available skill's name and description, and asks which subset or all to create. It never installs every skill silently.
-3. Approve the subset. The setup skill creates each selected personal skill from the raw files under `https://t128n.github.io/skills/skill/<name>/` and reports the catalog digest and source.
-4. Later, invoke `/update-t128n-skills`. It finds the visible t128n skills, asks for confirmation, re-fetches their current `SKILL.md` and supporting text files from `catalog.json`, and replaces the installed content without storing version markers.
+1. Open a skill's canonical page in the published [catalog](https://t128n.github.io/skills/catalog/).
+2. Create a personal skill in Copilot from its `SKILL.md` and the supporting text files listed on the page, preserving their relative paths.
+3. Scripts and binaries stay in the downloadable artifact linked from the catalog entry.
 
 ### Manual upload fallback
 

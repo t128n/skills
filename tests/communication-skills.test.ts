@@ -9,22 +9,6 @@ import { REPO_ROOT } from "./helpers.ts";
 const skills: Record<string, string[]> = {
   "write-like-me": [],
   "setup-write-like-me": [],
-  "write-daily": [],
-  "setup-daily": [],
-  "write-meeting-notes": [
-    "references/meeting-minutes.md",
-    "references/decisions.md",
-    "references/action-items.md",
-    "templates/meeting-notes.md",
-  ],
-  "write-briefing": [
-    "references/meeting-prep.md",
-    "references/executive-summary.md",
-    "references/decision-memo.md",
-    "references/status-update.md",
-    "references/handoff.md",
-    "templates/briefing.md",
-  ],
 };
 
 describe("communication skills", () => {

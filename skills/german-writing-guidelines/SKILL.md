@@ -1,6 +1,6 @@
 ---
 name: german-writing-guidelines
-description: "Apply German style, grammar and typography rules to technical documents, adapted from the Vercel Writing Guidelines. Use when reviewing a German document, or as the German baseline when writing German prose with write-documentation, write-rfc, write-briefing or write-like-me. Never for English documents."
+description: "Apply German style, grammar and typography rules to technical documents, adapted from the Vercel Writing Guidelines. Use when reviewing a German document, or as the German baseline when writing German prose with write-like-me. Never for English documents."
 ---
 
 # Schreibrichtlinien (Deutsch)
@@ -10,7 +10,7 @@ Deutsche Adaption der Vercel Writing Guidelines (vercel-labs/writing-guidelines)
 ## Anwendung
 
 - **Prüfen**: die genannten Dateien lesen und gegen die Regeln prüfen. Sind keine Dateien genannt, nachfragen. Befunde im Ausgabeformat unten melden. Dateien nur ändern, wenn das ausdrücklich verlangt ist.
-- **Schreiben**: der Workflow kommt vom aufrufenden Skill (`write-documentation`, `write-rfc`, `write-briefing`, `write-like-me`), diese Richtlinien liefern Stil, Grammatik und Typografie. Vor der Abgabe die Fehler-Regeln unten gegenlesen.
+- **Schreiben**: der Workflow kommt vom aufrufenden Skill (z. B. `write-like-me`), diese Richtlinien liefern Stil, Grammatik und Typografie. Vor der Abgabe die Fehler-Regeln unten gegenlesen.
 - Gilt nur für deutsche Dokumente. Englische Dokumente folgen dem Styleguide des Projekts.
 
 ## Vorrang
