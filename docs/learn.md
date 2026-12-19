@@ -53,8 +53,8 @@ An **external skill** is a [skill](#skill) declared in `skills.config.json` unde
   "$schema": "./schemas/skills.config.schema.json",
   "external": [
     {
-      "source": "vercel-labs/skills",
-      "skill": "find-skills"
+      "source": "vercel-labs/agent-skills",
+      "skill": "writing-guidelines"
     }
   ]
 }
@@ -74,7 +74,7 @@ The **lockfile** (`skills.lock.json`) pins every [external skill](#external-skil
 ```json
 {
   "$schema": "./schemas/skills.lock.schema.json",
-  "vercel-labs/skills#find-skills": {
+  "vercel-labs/agent-skills#writing-guidelines": {
     "commit": "0123456789abcdef0123456789abcdef01234567"
   }
 }
@@ -114,4 +114,3 @@ Running a single command that both fetches new upstream versions and builds the 
 
 The public site under `https://t128n.github.io/skills/` includes `/` (browsable collection), `/quickstart/` (platform installation guide), `/catalog/` (crawlable skill index), `/catalog.json` (machine-readable entries with `name`, `description`, `pageUrl`, `skillMdUrl`, `artifactUrl`, `digest`, `source` and readable `files` URLs), `/skill/<name>/` (rendered Markdown with digest and source), raw text files at `/skill/<name>/<file>` (except `.git` and `.github` paths), `/guide.html` (static redirect to `/catalog/`), and the hosted marketplace and plugin paths. Scripts and binaries are published only inside downloadable artifacts and plugin archives.
 
-Two user-invoked own skills help chat agents bootstrap and refresh the pack from the catalog: `setup-t128n-skills` chooses a subset and creates Copilot personal skills or falls back to terminal install or manual upload, while `update-t128n-skills` re-fetches confirmed installed skills and stores no state files.

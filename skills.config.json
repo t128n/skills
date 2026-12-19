@@ -2,26 +2,6 @@
   "$schema": "./schemas/skills.config.schema.json",
   "external": [
     {
-      "source": "vercel-labs/skills",
-      "skill": "find-skills"
-    },
-    {
-      "source": "vercel-labs/agent-desktop",
-      "skill": "agent-desktop"
-    },
-    {
-      "source": "vercel-labs/webreel",
-      "skill": "webreel"
-    },
-    {
-      "source": "vercel-labs/opensrc",
-      "skill": "opensrc"
-    },
-    {
-      "source": "vercel-labs/agent-skills",
-      "skill": "web-design-guidelines"
-    },
-    {
       "source": "vercel-labs/agent-skills",
       "skill": "writing-guidelines"
     },
@@ -30,31 +10,103 @@
       "skill": "skill-creator"
     },
     {
-      "source": "obsidianmd/obsidian-skills",
-      "skill": "defuddle"
-    },
-    {
-      "source": "t128n/conventional-workflows",
-      "skill": "conventional-workflows"
-    },
-    {
-      "source": "t128n/conventional-workspace",
-      "skill": "conventional-workspace",
-      "ref": "06de4740e474fc05b58bf4eb4055c221061a6a9f"
-    },
-    {
-      "source": "mattpocock/skills",
+      "source": "t3dotgg/tstack",
       "exclude": [
-        "git-guardrails-claude-code",
-        "claude-handoff",
-        "setup-pre-commit",
-        "migrate-to-shoehorn",
-        "scaffold-exercises",
-        "setup-ts-deep-modules"
+        "council",
+        "sol-loop"
       ]
     },
     {
-      "source": "remotion-dev/skills"
+      "source": "mattpocock/skills",
+      "skill": "grill-me"
+    },
+    {
+      "source": "mattpocock/skills",
+      "skill": "grilling"
+    },
+    {
+      "source": "mattpocock/skills",
+      "skill": "grill-with-docs"
+    },
+    {
+      "source": "mattpocock/skills",
+      "skill": "to-spec"
+    },
+    {
+      "source": "mattpocock/skills",
+      "skill": "setup-matt-pocock-skills"
+    },
+    {
+      "source": "mattpocock/skills",
+      "skill": "domain-modeling"
+    },
+    {
+      "source": "mattpocock/skills",
+      "skill": "writing-for-agents"
+    },
+    {
+      "source": "mattpocock/skills",
+      "skill": "ea"
+    },
+    {
+      "source": "mattpocock/skills",
+      "skill": "diagnosing-bugs"
+    },
+    {
+      "source": "mattpocock/skills",
+      "skill": "handoff"
+    },
+    {
+      "source": "mattpocock/skills",
+      "skill": "implement"
+    },
+    {
+      "source": "mattpocock/skills",
+      "skill": "perfect-docs"
+    },
+    {
+      "source": "mattpocock/skills",
+      "skill": "prototype"
+    },
+    {
+      "source": "mattpocock/skills",
+      "skill": "tdd"
+    },
+    {
+      "source": "mattpocock/skills",
+      "skill": "triage"
+    },
+    {
+      "source": "mattpocock/skills",
+      "skill": "wayfinder"
+    },
+    {
+      "source": "mattpocock/skills",
+      "skill": "wizard"
+    },
+    {
+      "source": "mattpocock/skills",
+      "skill": "code-review"
+    },
+    {
+      "source": "mattpocock/skills",
+      "skill": "codebase-design"
+    },
+    {
+      "source": "mattpocock/skills",
+      "skill": "research"
+    },
+    {
+      "source": "mattpocock/skills",
+      "skill": "retro"
+    },
+    {
+      "source": "mattpocock/skills",
+      "skill": "to-tickets"
+    },
+    {
+      "source": "mattpocock/skills",
+      "skill": "implement-spec"
     },
     {
       "source": "ibelick/skills",
@@ -62,38 +114,11 @@
     },
     {
       "source": "ibelick/skills",
-      "skill": "device-frames"
-    },
-    {
-      "source": "ibelick/skills",
       "skill": "extract-taste"
     },
     {
       "source": "ibelick/skills",
-      "skill": "filming-software"
-    },
-    {
-      "source": "ibelick/skills",
-      "skill": "improve-ui"
-    },
-    {
-      "source": "ibelick/skills",
-      "skill": "photographing-software"
-    },
-    {
-      "source": "ibelick/skills",
       "skill": "refine-taste"
-    },
-    {
-      "source": "ibelick/skills",
-      "skill": "session-reels"
-    },
-    {
-      "source": "LeoStehlik/no-slop-ui",
-      "skill": "no-slop-ui"
-    },
-    {
-      "source": "lucasmeijer/lucas-skills"
     }
   ]
 }

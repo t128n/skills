@@ -3,8 +3,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { site } from "virtual:t128n-skills";
 
 const base = site.basePath;
-const setupSkill = site.skills.find((skill) => skill.name === "setup-t128n-skills");
-const updateSkill = site.skills.find((skill) => skill.name === "update-t128n-skills");
 ---
 
 <BaseLayout title="Quickstart · @t128n/skills" description="Install and update skills from @t128n/skills in terminal coding agents, Microsoft 365 Copilot and chat clients." canonical={`${site.publicUrl}quickstart/`}>
@@ -24,17 +22,11 @@ const updateSkill = site.skills.find((skill) => skill.name === "update-t128n-ski
     <section>
         <h2>Microsoft 365 Copilot</h2>
         <p>
-            Create a personal skill in Copilot from the raw
-            <a href={`${base}skill/setup-t128n-skills/SKILL.md`}>setup-t128n-skills</a> file, then run
-            <code>/{setupSkill ? setupSkill.name : "setup-t128n-skills"}</code>.
-            It fetches <a href={site.catalogUrl}>catalog.json</a>, shows every skill's name and description,
-            and creates only the skills you select from the raw files under <code>{base}skill/&lt;name&gt;/</code>.
+            Create personal skills in Copilot from the <a href={`${base}catalog/`}>catalog</a>: open a skill's
+            canonical page, copy its <code>SKILL.md</code> and listed supporting text files from
+            <code>{base}skill/&lt;name&gt;/</code>, and preserve their relative paths.
         </p>
-        <p>
-            Refresh installed skills with
-            <a href={`${base}skill/update-t128n-skills/SKILL.md`}>update-t128n-skills</a>
-            <code>/{updateSkill ? updateSkill.name : "update-t128n-skills"}</code>; it asks before replacing anything.
-        </p>
+        <p>Scripts and binaries stay in the downloadable artifact linked from the catalog entry.</p>
     </section>
 
     <section>
