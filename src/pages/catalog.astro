@@ -1,36 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { CatalogPage } from "../components/site/catalog-page";
 import { site } from "virtual:t128n-skills";
-
-const base = site.basePath;
 ---
 
 <BaseLayout title="Catalog · @t128n/skills" description="Every skill in the @t128n/skills pack with its description, canonical page, raw SKILL.md and artifact." canonical={`${site.publicUrl}catalog/`}>
-    <h1>catalog</h1>
-    <p>
-        All {site.skills.length} skills from local skills and configured external sources.
-        Machine-readable: <a href={site.catalogUrl}>catalog.json</a> and
-        <a href={site.indexUrl}>Agent Skills Discovery index</a>.
-    </p>
-    <table>
-        <thead>
-            <tr>
-                <th scope="col">Skill</th>
-                <th scope="col">Description</th>
-                <th scope="col">Links</th>
-            </tr>
-        </thead>
-        <tbody>
-            {site.skills.map((skill) => (
-                <tr>
-                    <th scope="row"><a href={`${base}skill/${skill.name}/`}><code>{skill.name}</code></a></th>
-                    <td>{skill.description}</td>
-                    <td>
-                        <a href={`${base}skill/${skill.name}/SKILL.md`}>SKILL.md</a> ·
-                        <a href={`${base}.well-known/agent-skills/${skill.artifactPath}`}>artifact</a>
-                    </td>
-                </tr>
-            ))}
-        </tbody>
-    </table>
+    <CatalogPage site={site} />
 </BaseLayout>

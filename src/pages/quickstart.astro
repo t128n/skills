@@ -1,65 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { QuickstartPage } from "../components/site/quickstart-page";
 import { site } from "virtual:t128n-skills";
-
-const base = site.basePath;
 ---
 
 <BaseLayout title="Quickstart · @t128n/skills" description="Install and update skills from @t128n/skills in terminal coding agents, Microsoft 365 Copilot and chat clients." canonical={`${site.publicUrl}quickstart/`}>
-    <h1>quickstart</h1>
-    <p>
-        Install the <a href={`${base}catalog/`}>skills</a> into your agent. Every path uses the same
-        <a href={site.catalogUrl}>catalog.json</a> and <a href={site.indexUrl}>discovery index</a>.
-    </p>
-
-    <section>
-        <h2>Terminal coding agents</h2>
-        <p>Install selected skills globally with the skills CLI:</p>
-        <pre><code>npx skills add {site.publicUrl} -g</code></pre>
-        <p>Choose the subset you want when prompted. Re-run the command to review available skills again.</p>
-    </section>
-
-    <section>
-        <h2>Microsoft 365 Copilot</h2>
-        <p>
-            Create personal skills in Copilot from the <a href={`${base}catalog/`}>catalog</a>: open a skill's
-            canonical page, copy its <code>SKILL.md</code> and listed supporting text files from
-            <code>{base}skill/&lt;name&gt;/</code>, and preserve their relative paths.
-        </p>
-        <p>Scripts and binaries stay in the downloadable artifact linked from the catalog entry.</p>
-    </section>
-
-    <section>
-        <h2>Claude Code and plugin packages</h2>
-        <p>
-            Claude Code can add the hosted <a href={site.marketplaceUrl}>marketplace.json</a> and install
-            <code>t128n-skills</code> from its content-addressed archive.
-            Direct downloads: <a href={`${base}t128n-skills-claude.zip`}>t128n-skills-claude.zip</a> and
-            <a href={`${base}t128n-skills-chatgpt.zip`}>t128n-skills-chatgpt.zip</a>.
-        </p>
-    </section>
-
-    <section>
-        <h2>Global engineering instructions</h2>
-        <p>
-            Optionally merge the short, always-loaded <a href={`${base}global.md`}>global engineering instructions</a>
-            into your agent's native user instructions. It is not a skill and is not part of the skill pack.
-        </p>
-        <pre><code>bunx github:t128n/skills --agent codex</code></pre>
-        <p>
-            Use <code>--agent claude</code> or <code>--agent opencode</code> for other agents.
-            Existing content is preserved in a marked block; re-run the command to update it, or add
-            <code>--remove</code> to delete the block.
-        </p>
-    </section>
-
-    <section>
-        <h2>Manual upload fallback</h2>
-        <p>
-            For chat clients without a terminal or personal-skill API, open a skill's canonical page in the
-            <a href={`${base}catalog/`}>catalog</a>, copy its <code>SKILL.md</code> from
-            <code>{base}skill/&lt;name&gt;/SKILL.md</code>, add the listed supporting text files next to it,
-            then upload or paste the skill as your client allows. Scripts stay in the downloadable artifact.
-        </p>
-    </section>
+    <QuickstartPage site={site} />
 </BaseLayout>

@@ -7,7 +7,7 @@ import pluginSchema from "../schemas/plugin-manifest.schema.json" with { type: "
 import { isGzip, readTarGz, type SkillFile } from "#lib/archive.ts";
 import { isReadableTextFile, isScriptFile, rawFileUrl, skillPagePath, siteUrl } from "#lib/catalog.ts";
 import { parseIndex } from "#lib/config.ts";
-import { BASE_PATH, MAX_ARCHIVE_BYTES, PUBLIC_URL, SITE_PREFIX, WELL_KNOWN } from "#lib/constants.ts";
+import { ASSETS_DIR, BASE_PATH, MAX_ARCHIVE_BYTES, PUBLIC_URL, SITE_PREFIX, WELL_KNOWN } from "#lib/constants.ts";
 import { parseFrontmatter } from "#lib/frontmatter.ts";
 import {
   MARKETPLACE_FILE,
@@ -156,6 +156,15 @@ function resolveSitePath(url: string, label: string, problems: string[]): string
     problems.push(`${label}: invalid URL encoding (${(err as Error).message})`);
     return undefined;
   }
+}
+
+/** Stylesheet URLs that an HTML page links, resolved against the public site URL. */
+function stylesheetUrls(html: string): string[] {
+  return [...html.matchAll(/<link\b[^>]*>/gi)]
+    .map(([tag]) => tag)
+    .filter((tag) => /\brel=["']stylesheet["']/i.test(tag))
+    .flatMap((tag) => /\bhref=["']([^"']+)["']/i.exec(tag)?.[1] ?? [])
+    .map((href) => new URL(href, PUBLIC_URL).toString());
 }
 
 function listFiles(root: string, rel = ""): string[] {
@@ -456,18 +465,26 @@ export async function verifyDist(dist: string): Promise<string[]> {
     "guide.html",
     "sitemap.xml",
     "robots.txt",
-    "open.css",
-    "site.css",
   ]) {
     if (!existsSync(join(siteDir, file))) problems.push(`${file} is missing`);
   }
   if (existsSync(join(siteDir, "guide", "index.html"))) problems.push("guide/index.html must not be published");
+  const assets = join(siteDir, ASSETS_DIR);
+  if (existsSync(assets) && readdirSync(assets).some((file) => file.endsWith(".js"))) {
+    problems.push(`${ASSETS_DIR}/ contains JavaScript; the site must ship no client scripts`);
+  }
   for (const page of ["index.html", "quickstart/index.html", "catalog/index.html"]) {
     const file = join(siteDir, page);
     if (existsSync(file)) {
       const html = readFileSync(file, "utf8");
       if (html.includes("{{")) problems.push(`${page} has an unrendered template placeholder`);
       if (/<script\b/i.test(html)) problems.push(`${page} contains a script tag`);
+      const stylesheets = stylesheetUrls(html);
+      if (stylesheets.length === 0) problems.push(`${page} links no stylesheet`);
+      for (const url of stylesheets) {
+        const rel = resolveSitePath(url, `${page} stylesheet`, problems);
+        if (rel !== undefined && !existsSync(join(siteDir, rel))) problems.push(`${page}: stylesheet ${rel} is missing`);
+      }
     }
   }
   if (existsSync(join(siteDir, "guide.html"))) {
@@ -656,7 +673,14 @@ export async function verifyDeployed(baseUrl: string): Promise<string[]> {
       }
     }
   }
-  for (const css of ["open.css", "site.css"]) await get(new URL(css, base), "css");
+  if (home) {
+    const stylesheets = stylesheetUrls(home.toString("utf8"));
+    if (stylesheets.length === 0) problems.push(`${base}: home page links no stylesheet`);
+    for (const url of stylesheets) {
+      const mapped = mapPublishedUrl(url, base, `${base} stylesheet`, problems);
+      if (mapped) await get(mapped, "css");
+    }
+  }
   await get(new URL("global.md", base), "text");
 
   const guideHtml = await get(new URL("guide.html", base), "html");

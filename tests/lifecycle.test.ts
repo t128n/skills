@@ -490,11 +490,14 @@ describe("verify", () => {
 
   test("detects missing stylesheets", async () => {
     const paths = await built();
-    rmSync(join(paths.siteDir, "open.css"));
-    rmSync(join(paths.siteDir, "site.css"));
+    const home = readFileSync(join(paths.siteDir, "index.html"), "utf8");
+    const href = /<link rel="stylesheet" href="\/skills\/([^"]+\.css)"/.exec(home)?.[1];
+    expect(href).toBeDefined();
+    rmSync(join(paths.siteDir, href!));
+    writeFileSync(join(paths.siteDir, "catalog/index.html"), "<!doctype html><p>no styles</p>");
     const problems = (await verifyDist(paths.dist)).join("\n");
-    expect(problems).toMatch(/open\.css is missing/);
-    expect(problems).toMatch(/site\.css is missing/);
+    expect(problems).toContain(`index.html: stylesheet ${href} is missing`);
+    expect(problems).toContain("catalog/index.html links no stylesheet");
   });
 
   test("detects a corrupted byte", async () => {
