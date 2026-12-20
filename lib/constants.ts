@@ -12,6 +12,8 @@ export const PUBLIC_URL = "https://t128n.github.io/skills/";
 /** URL path prefix of the deployed GitHub Pages project site. */
 export const BASE_PATH = new URL(PUBLIC_URL).pathname;
 export const WELL_KNOWN = ".well-known/agent-skills";
+/** Astro's build output directory for bundled CSS, fonts and scripts. */
+export const ASSETS_DIR = "_astro";
 
 /** Archive limits shared with the `skills` CLI (50 MB unpacked, 1000 files). */
 export const MAX_ARCHIVE_BYTES = 50 * 1024 * 1024;

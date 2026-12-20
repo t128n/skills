@@ -1,9 +1,7 @@
 ---
-import { site } from "virtual:t128n-skills";
+import "../styles/globals.css";
 
 const { title, description = "Agent skills from @t128n/skills.", canonical = "" } = Astro.props;
-const base = site.basePath;
-const year = new Date().getFullYear();
 ---
 
 <!doctype html>
@@ -11,32 +9,12 @@ const year = new Date().getFullYear();
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="light dark" />
         <title>{title}</title>
         <meta name="description" content={description} />
         {canonical && <link rel="canonical" href={canonical} />}
-        <link rel="stylesheet" href={`${base}open.css`} />
-        <link rel="stylesheet" href={`${base}site.css`} />
     </head>
-    <body>
-        <a class="skip-link" href="#main-content">Skip to content</a>
-        <header>
-            <a class="header-wordmark" href="https://t128n.dev" aria-label="t128n.dev">t128n.dev</a>
-            <nav aria-label="Resources">
-                <ul>
-                    <li><a href={base}>skills</a></li>
-                    <li><a href={`${base}catalog/`}>catalog</a></li>
-                    <li><a href={`${base}quickstart/`}>quickstart</a></li>
-                    <li><a href={`${base}.well-known/agent-skills/index.json`}>index.json</a></li>
-                    <li><a href="https://github.com/t128n/skills">source</a></li>
-                </ul>
-            </nav>
-            <a href="https://github.com/t128n/skills/issues">issues</a>
-        </header>
-        <main id="main-content" tabindex="-1">
-            <slot />
-        </main>
-        <footer>
-            <p>© {year} Torben Haack · @t128n/skills · plugin {site.pluginVersion}</p>
-        </footer>
+    <body class="antialiased">
+        <slot />
     </body>
 </html>

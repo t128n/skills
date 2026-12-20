@@ -159,6 +159,19 @@ describe("Astro site output", () => {
     );
   });
 
+  test("skill pages drop scripts and event handlers from skill Markdown and keep placeholders as text", async () => {
+    const body =
+      "Hi <script>alert(1)</script>\n\n<img src=x onerror=\"alert(1)\">\n\n[x](javascript:alert(1))\n\nOpen taste/<slug> next.\n\n- [x] done\n";
+    const { paths } = makeProject({ skills: { "evil/SKILL.md": skillMd("evil", "Evil skill.", body) } });
+    await build(paths, httpContext());
+    const page = readFileSync(join(paths.siteDir, "skill/evil/index.html"), "utf8");
+    expect(page).not.toContain("<script");
+    expect(page).not.toContain("onerror");
+    expect(page).not.toContain("javascript:");
+    expect(page).toContain("taste/&lt;slug&gt; next.");
+    expect(page).toContain('type="checkbox"');
+  });
+
   test("verifyDist detects broken raw files, redirects, guide page and catalog metadata", async () => {
     const { paths } = makeProject({ skills: sampleSkills });
     await build(paths, httpContext());
