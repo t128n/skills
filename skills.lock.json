@@ -3,6 +3,9 @@
   "anthropics/skills#skill-creator": {
     "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0"
   },
+  "dickwu/apple-design-skill#apple-design": {
+    "commit": "eb3fb3a0dccdd957c53a48a28c258cd9163d942b"
+  },
   "ibelick/skills#create-design-md": {
     "commit": "9cbc21ecaadc099e4ba6478b051b615cbe9d066a"
   },
