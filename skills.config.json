@@ -2,6 +2,11 @@
   "$schema": "./schemas/skills.config.schema.json",
   "external": [
     {
+      "source": "dickwu/apple-design-skill",
+      "skill": "apple-design",
+      "path": "plugin/skills/apple-design"
+    },
+    {
       "source": "vercel-labs/agent-skills",
       "skill": "writing-guidelines"
     },
