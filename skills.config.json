@@ -7,6 +7,11 @@
       "path": "plugin/skills/apple-design"
     },
     {
+      "source": "cloudflare/security-audit-skill",
+      "skill": "security-audit",
+      "path": "skills/security-audit"
+    },
+    {
       "source": "vercel-labs/agent-skills",
       "skill": "writing-guidelines"
     },
