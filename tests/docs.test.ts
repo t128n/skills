@@ -8,7 +8,7 @@ const REPO_ROOT = resolve(import.meta.dir, "..");
 
 function makeTempDocsRepo(): string {
   const dir = mkdtempSync(join(tmpdir(), "skills-docs-test-"));
-  for (const rel of ["package.json", "README.md", "GLOSSARY.md"]) {
+  for (const rel of ["package.json", "README.md", "GLOSSARY.md", "LICENSE", "THIRD_PARTY_NOTICES.md"]) {
     cpSync(join(REPO_ROOT, rel), join(dir, rel));
   }
   for (const rel of ["docs", "instructions", "schemas", "lib"]) {
