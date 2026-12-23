@@ -11,3 +11,7 @@ Agent skill collection publishing an Agent Skills Discovery v0.2.0 directory and
 - [Guides](docs/guides.md)
 - [Reference](docs/reference.md)
 - [Glossary](GLOSSARY.md)
+
+## License
+
+[MIT](LICENSE) for the code and the skills written here. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for adapted work. The external skills listed in `skills.config.json` keep their authors' licenses.
