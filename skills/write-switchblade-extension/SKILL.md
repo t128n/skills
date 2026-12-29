@@ -40,6 +40,7 @@ Read from the Switchblade source in December 2026. Check the linked file when a 
 Runners: [macOS](https://github.com/anomalyco/switchblade/blob/HEAD/libs/switchblade_host/mac/scripts_mac.m) (program lookup in [ext_mac.m](https://github.com/anomalyco/switchblade/blob/HEAD/libs/switchblade_host/mac/ext_mac.m)), [Linux](https://github.com/anomalyco/switchblade/blob/HEAD/libs/gui2/linux/os_linux_scripts.c), [Windows](https://github.com/anomalyco/switchblade/blob/HEAD/libs/switchblade_host/win/scripts_win.c).
 
 - A command has 15 seconds, and its first output line becomes the toast.
+- That toast is small, lasts 3 seconds and shows only inside the open panel. After a hotkey the user sees nothing. If a change must be noticed, set `mode = "silent"` and let the helper show it: a floating window or a menu bar icon, or a desktop notification on Linux.
 - macOS and Linux also search `~/.local/bin` for a program. Windows searches only `PATH`.
 - Variables with names such as `*_TOKEN` and `*_KEY` are removed from the environment.
 - A background process must close the stdout and stderr it inherits, or the command runs until the timeout.
