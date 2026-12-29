@@ -44,4 +44,4 @@ Runners: [macOS](https://github.com/anomalyco/switchblade/blob/HEAD/libs/switchb
 - macOS and Linux also search `~/.local/bin` for a program. Windows searches only `PATH`.
 - Variables with names such as `*_TOKEN` and `*_KEY` are removed from the environment.
 - A background process must close the stdout and stderr it inherits, or the command runs until the timeout.
-- Windows kills the command's child processes when it ends. Start a background process outside that job object, as [launch.blood](https://github.com/t128n/switchblade-theobromine/blob/main/launch.blood) does.
+- Windows kills the command's child processes when it ends. Start a background process outside that job object, as [windows.c](https://github.com/t128n/switchblade-theobromine/blob/main/host/windows.c) does.
