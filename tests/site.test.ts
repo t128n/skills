@@ -153,6 +153,11 @@ describe("Astro site output", () => {
 
     const page = readFileSync(join(paths.siteDir, "skill/alpha/index.html"), "utf8");
     expect(page).toContain(`https://github.com/o/r/tree/${sha}`);
+    expect(alpha.description).toContain("[source: ");
+    expect(page).not.toContain("[source: ");
+    const catalogPage = readFileSync(join(paths.siteDir, "catalog/index.html"), "utf8");
+    expect(catalogPage).toContain(`https://github.com/o/r/tree/${sha}`);
+    expect(catalogPage).not.toContain("[source: ");
     expect(page).toContain(alpha.digest);
     expect(readFileSync(join(paths.siteDir, "skill/alpha/SKILL.md"), "utf8")).toBe(
       skillMd("alpha", "Alpha skill.", "Alpha body.\n"),

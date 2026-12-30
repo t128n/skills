@@ -1,7 +1,21 @@
 ---
-import "../styles/globals.css";
+import type { SiteModel } from "#lib/astro.ts";
+import "../styles/site.css";
 
-const { title, description = "Agent skills from @t128n/skills.", canonical = "" } = Astro.props;
+interface Props {
+  site: SiteModel;
+  title: string;
+  description: string;
+  canonical: string;
+}
+
+const { site, title, description, canonical } = Astro.props;
+const base = site.basePath;
+const path = canonical.slice(site.publicUrl.length);
+const nav = [
+  { label: "Catalog", path: "catalog/" },
+  { label: "Quickstart", path: "quickstart/" },
+];
 ---
 
 <!doctype html>
@@ -12,9 +26,32 @@ const { title, description = "Agent skills from @t128n/skills.", canonical = "" 
         <meta name="color-scheme" content="light dark" />
         <title>{title}</title>
         <meta name="description" content={description} />
-        {canonical && <link rel="canonical" href={canonical} />}
+        <link rel="canonical" href={canonical} />
     </head>
-    <body class="antialiased">
-        <slot />
+    <body>
+        <a class="skip" href="#main-content">Skip to content</a>
+        <div class="page">
+            {/* The homepage opens with the name as its heading, so it needs no link back to itself. */}
+            {path !== "" && (
+                <nav class="site-nav" aria-label="Site">
+                    <a class="name" href={base}>@t128n/skills</a>
+                    <div class="links">
+                        {nav.map((item) => (
+                            <a href={base + item.path} aria-current={path === item.path ? "page" : undefined}>{item.label}</a>
+                        ))}
+                    </div>
+                </nav>
+            )}
+            <main id="main-content" tabindex="-1">
+                <slot />
+            </main>
+            <footer class="links">
+                <a href="https://t128n.dev">Torben Haack</a>
+                <a href="https://github.com/t128n/skills">Source</a>
+                <a href="https://github.com/t128n/skills/issues">Issues</a>
+                <a href={`${base}sitemap.xml`}>Sitemap</a>
+                <span>Plugin {site.pluginVersion}</span>
+            </footer>
+        </div>
     </body>
 </html>

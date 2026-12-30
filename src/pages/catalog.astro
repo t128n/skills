@@ -1,9 +1,32 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { CatalogPage } from "../components/site/catalog-page";
 import { site } from "virtual:t128n-skills";
+
+const base = site.basePath;
 ---
 
-<BaseLayout title="Catalog · @t128n/skills" description="Every skill in the @t128n/skills pack with its description, canonical page, raw SKILL.md and artifact." canonical={`${site.publicUrl}catalog/`}>
-    <CatalogPage site={site} />
+<BaseLayout site={site} title="Catalog · @t128n/skills" description="Every skill in the @t128n/skills pack with its description, canonical page, raw SKILL.md and artifact." canonical={`${site.publicUrl}catalog/`}>
+    <header class="intro">
+        <h1 class="title">Catalog</h1>
+        <p class="dim">
+            All {site.skills.length} skills with their full descriptions and files. Machine-readable:
+            <a href={site.catalogUrl}>catalog.json</a> and the <a href={site.indexUrl}>Agent Skills Discovery index</a>.
+        </p>
+    </header>
+
+    <ul class="rows">
+        {site.skills.map((skill) => (
+            <li class="row">
+                <a class="name" href={`${base}skill/${skill.name}/`}>{skill.name}</a>
+                <div>
+                    <p>{skill.description}</p>
+                    <p class="links">
+                        <a href={`${base}skill/${skill.name}/SKILL.md`} aria-label={`${skill.name} SKILL.md`}>SKILL.md</a>
+                        <a href={`${base}.well-known/agent-skills/${skill.artifactPath}`} aria-label={`${skill.name} artifact`}>artifact</a>
+                        {skill.sourceUrl && <a href={skill.sourceUrl} aria-label={`${skill.name} source`}>source</a>}
+                    </p>
+                </div>
+            </li>
+        ))}
+    </ul>
 </BaseLayout>
