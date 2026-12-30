@@ -1,5 +1,3 @@
-import react from "@astrojs/react";
-import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
@@ -8,8 +6,6 @@ export default defineConfig({
   srcDir: "./src",
   trailingSlash: "always",
   build: { format: "directory", inlineStylesheets: "never" },
-  integrations: [react()],
-  vite: { plugins: [tailwindcss()] },
   markdown: { syntaxHighlight: false },
   compressHTML: false,
 });

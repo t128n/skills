@@ -1,9 +1,58 @@
 ---
+import type { SiteSkill } from "#lib/astro.ts";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { HomePage } from "../components/site/home-page";
 import { site } from "virtual:t128n-skills";
+
+const base = site.basePath;
+const files = [
+  { name: "catalog.json", href: site.catalogUrl, summary: "every skill with its URLs and digest" },
+  { name: "marketplace.json", href: site.marketplaceUrl, summary: "plugin marketplace for Claude Code" },
+  { name: "Discovery index", href: site.indexUrl, summary: "Agent Skills Discovery v0.2.0" },
+];
+
+// "GitHub owner/repo@<commit>" is listed under "owner/repo". Own skills come first.
+const OWN = "hosted here";
+const author = (skill: SiteSkill) => skill.source.replace(/^(GitHub|vendored) /, "").replace(/@[^@]*$/, "");
+const groups = [...Map.groupBy(site.skills as SiteSkill[], author)].sort(
+  ([a], [b]) => Number(b === OWN) - Number(a === OWN) || a.localeCompare(b),
+);
+// Descriptions end with trigger phrases for agents ("Use when …"); people only need the part before them.
+const summary = (text: string) => text.split(/\sUse (?:when|this|for|only|it)\b/)[0];
 ---
 
-<BaseLayout title="@t128n/skills" description="Agent Skills Discovery v0.2.0 directory, browsable skill collection and hosted marketplace." canonical={site.publicUrl}>
-    <HomePage site={site} />
+<BaseLayout site={site} title="@t128n/skills" description="Agent Skills Discovery v0.2.0 directory, browsable skill collection and hosted marketplace." canonical={site.publicUrl}>
+    <header class="intro">
+        <h1>@t128n/skills</h1>
+        <p>A curated skill pack for coding agents. <span class="dim">{site.skills.length} skills, with a discovery index, a hosted marketplace and web plugins.</span></p>
+        <nav class="links" aria-label="Site">
+            <a href={`${base}quickstart/`}>Quickstart</a>
+            <a href={`${base}catalog/`}>Catalog</a>
+            <a href="https://github.com/t128n/skills">GitHub</a>
+        </nav>
+    </header>
+
+    <section class="intro" aria-labelledby="install">
+        <h2 id="install">Install</h2>
+        <pre><code>{`npx skills add ${site.publicUrl} -g`}</code></pre>
+    </section>
+
+    <section aria-labelledby="files">
+        <h2 id="files">Machine-readable</h2>
+        <ul class="rows">
+            {files.map((file) => (
+                <li><a class="row" href={file.href}><strong>{file.name}</strong> <span>{file.summary}</span></a></li>
+            ))}
+        </ul>
+    </section>
+
+    {groups.map(([source, skills], index) => (
+        <section aria-labelledby={`group-${index}`}>
+            <h2 id={`group-${index}`}>{source === OWN ? "Written here" : source}</h2>
+            <ul class="rows">
+                {skills.map((skill) => (
+                    <li><a class="row" href={`${base}skill/${skill.name}/`}><strong>{skill.name}</strong> <span class="summary">{summary(skill.description)}</span></a></li>
+                ))}
+            </ul>
+        </section>
+    ))}
 </BaseLayout>

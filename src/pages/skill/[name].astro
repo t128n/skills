@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { SkillPage } from "../../components/site/skill-page";
 import { site } from "virtual:t128n-skills";
 
 export function getStaticPaths() {
@@ -8,8 +7,52 @@ export function getStaticPaths() {
 }
 
 const { skill } = Astro.props;
+const base = site.basePath;
 ---
 
-<BaseLayout title={`${skill.name} · @t128n/skills`} description={skill.description} canonical={skill.canonicalUrl}>
-    <SkillPage site={site} skill={skill} />
+<BaseLayout site={site} title={`${skill.name} · @t128n/skills`} description={skill.description} canonical={skill.canonicalUrl}>
+    <header class="intro">
+        <h1 class="title">{skill.name}</h1>
+        <p class="dim">{skill.description}</p>
+    </header>
+
+    <dl class="rows meta">
+        <div class="row">
+            <dt>Source</dt>
+            <dd>{skill.sourceUrl ? <a href={skill.sourceUrl}>{skill.source}</a> : skill.source}</dd>
+        </div>
+        <div class="row">
+            <dt>Digest</dt>
+            <dd><code>{skill.digest}</code></dd>
+        </div>
+        <div class="row">
+            <dt>Canonical URL</dt>
+            <dd><a href={skill.canonicalUrl}>{skill.canonicalUrl}</a></dd>
+        </div>
+        <div class="row">
+            <dt>Artifact</dt>
+            <dd><a href={`${base}.well-known/agent-skills/${skill.artifactPath}`}>{skill.artifactPath}</a></dd>
+        </div>
+        <div class="row">
+            <dt>Raw files</dt>
+            <dd>
+                <ul class="links">
+                    {skill.files.map((file) => (
+                        <li><a href={`${base}skill/${skill.name}/${file.path}`}>{file.path}</a></li>
+                    ))}
+                </ul>
+            </dd>
+        </div>
+    </dl>
+
+    <article class="prose" set:html={skill.markdownHtml} />
+
+    <details>
+        <summary>All skills ({site.skills.length})</summary>
+        <ul class="links">
+            {site.skills.map((entry) => (
+                <li><a href={`${base}skill/${entry.name}/`} aria-current={entry.name === skill.name ? "page" : undefined}>{entry.name}</a></li>
+            ))}
+        </ul>
+    </details>
 </BaseLayout>

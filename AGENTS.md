@@ -21,7 +21,6 @@
 
 ## Site UI
 
-- The pages are React components in `src/components/site/`, rendered to static HTML by Astro. Pages must not contain `<script>`, so never add a `client:*` directive.
-- Components are stock shadcn/ui (`base-nova`, Base UI) in `src/components/ui/`. Add one with `bunx shadcn@latest add <name>`. Do not edit those files; wrap them in `src/components/site/`.
-- The theme is the t128n design registry (github.com/t128n/design) in `src/styles/globals.css`. Dark mode is the `prefers-color-scheme` media query, not a `.dark` class.
-- To pull theme changes, run `bunx shadcn@latest add t128n/design/t128n`; `"registries"` in `components.json` stays `{}`. Move any new dark values from the added `.dark` block into the media query and delete the block.
+- The site is plain Astro: the shell in `src/layouts/BaseLayout.astro`, one file per page in `src/pages/`, and one stylesheet, `src/styles/site.css`. No UI framework, component library or CSS framework. Pages must not contain `<script>`.
+- The colour tokens in `site.css` match t128n.dev (github.com/t128n/t128n). Each is a `light-dark()` pair, so dark mode follows the system setting.
+- The homepage groups skills by author and shows each description up to its "Use when …" part. The catalog shows the full description.

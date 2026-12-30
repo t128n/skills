@@ -1,4 +1,4 @@
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createSatteriMarkdownProcessor } from "@astrojs/markdown-satteri";
@@ -7,7 +7,7 @@ import sanitizeHtml from "sanitize-html";
 import { assemble, type VendorReader } from "#lib/assemble.ts";
 import { buildCatalog, catalogJson, rawFilePath, rawFileUrl, readableFiles, siteUrl, skillPagePath } from "#lib/catalog.ts";
 import { assertLockMatchesConfig, expandConfig, loadConfig, loadLock, type Config, type ExpandedConfig, type Lock } from "#lib/config.ts";
-import { ASSETS_DIR, BASE_PATH, PUBLIC_URL, WELL_KNOWN, type Paths } from "#lib/constants.ts";
+import { BASE_PATH, PUBLIC_URL, WELL_KNOWN, type Paths } from "#lib/constants.ts";
 import type { Context } from "#lib/context.ts";
 import { readVendored } from "#lib/filesystem.ts";
 import { MARKETPLACE_FILE, generatePlugins, pluginContentDigest, pluginVersion } from "#lib/plugins.ts";
@@ -104,7 +104,8 @@ export async function buildSiteModel(registry: SkillRegistry): Promise<SiteModel
     const { code } = await processor.render(stripFrontmatter(skillMd.data.toString("utf8")));
     skills.push({
       name: entry.name,
-      description: entry.description,
+      // The published metadata names the source inside the description; the pages link it instead.
+      description: entry.description.replace(/ \[source: [^\]]*\]$/, ""),
       digest: entry.digest,
       source: entry.source,
       ...(skill.source.url ? { sourceUrl: skill.source.url } : {}),
@@ -193,17 +194,6 @@ export function writeGeneratedSite(outDir: string, loaded: LoadedSite): void {
   );
 }
 
-/**
- * Astro bundles the React renderer's client entry even when no component hydrates.
- * The pages are static and link no script, so the bundle is dead output.
- */
-function removeClientScripts(outDir: string): void {
-  const assets = join(outDir, ASSETS_DIR);
-  for (const file of readdirSync(assets, { withFileTypes: true })) {
-    if (file.isFile() && file.name.endsWith(".js")) rmSync(join(assets, file.name));
-  }
-}
-
 const VIRTUAL_MODULE_ID = "virtual:t128n-skills";
 const RESOLVED_VIRTUAL_ID = "\0" + VIRTUAL_MODULE_ID;
 
@@ -247,7 +237,6 @@ export function createSkillSiteIntegration(options: {
       },
       "astro:build:done": async ({ dir }) => {
         if (!loaded) fail("Astro finished without loading the skill registry");
-        removeClientScripts(fileURLToPath(dir));
         writeGeneratedSite(fileURLToPath(dir), loaded);
       },
     },
